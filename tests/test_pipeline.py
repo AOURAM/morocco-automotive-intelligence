@@ -1,6 +1,7 @@
 """Regression tests using only unittest, Python and the actual private input archive."""
 import csv
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -114,7 +115,7 @@ class PipelineTest(unittest.TestCase):
     def test_rebuild_requires_explicit_flag(self):
         with self.assertRaises(FileExistsError): load_database(self.archive,self.dbfile)
         load_database(self.archive,self.path/"rebuild.db")
-        with sqlite3.connect(self.path/"rebuild.db") as b:
+        with closing(sqlite3.connect(self.path/"rebuild.db")) as b:
             for fact in FACTS:
                 self.assertEqual(self.db.execute(f"SELECT * FROM {fact} ORDER BY 1,2,3").fetchall(),
                                  b.execute(f"SELECT * FROM {fact} ORDER BY 1,2,3").fetchall())

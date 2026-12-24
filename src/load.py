@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 import tempfile
 import pandas as pd
 
@@ -55,7 +56,7 @@ def export_csv(db,query,path):
 
 def export_outputs(database: Path, gold: Path, processed: Path):
     gold.mkdir(parents=True,exist_ok=True);processed.mkdir(parents=True,exist_ok=True)
-    with sqlite3.connect(database) as conn:
+    with closing(sqlite3.connect(database)) as conn:
         for table in [x for x in DIMENSIONS if x!="map_partner_source"]+FACTS+AUDIT:
             export_csv(conn,f"SELECT * FROM {table} ORDER BY 1,2" if table!="dim_year" else "SELECT * FROM dim_year ORDER BY year",gold/f"{table}.csv")
         for table in ["map_partner_source","audit_pipeline_run"]+VIEWS:
