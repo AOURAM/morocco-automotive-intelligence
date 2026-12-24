@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/raw/**
+data/processed/**
+data/gold/**
+database/*.db
+database/*.db-*
+*.pbix
+*.pbit
+*.pbip
+*.zip
+.env
+.DS_Store
