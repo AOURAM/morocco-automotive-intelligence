@@ -1,6 +1,8 @@
 # Morocco Automotive & EV Supply Chain Intelligence
 
- Data Analytics · Business Intelligence · Data Engineering
+**[Open the interactive dashboard ↗](https://aouram.github.io/automotive/)** · Explore all five pages in your browser. No installation or sign-in required.
+
+Data Analytics · Business Intelligence · Data Engineering
 
 An end-to-end analytics project that explores Morocco's automotive export performance, import dependencies, EV-related trade and sourcing alternatives using historical customs statistics and published industry evidence.
 
