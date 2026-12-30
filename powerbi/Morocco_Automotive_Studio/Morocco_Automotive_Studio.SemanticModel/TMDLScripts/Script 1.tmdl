@@ -1,0 +1,956 @@
+createOrReplace
+
+	table dim_year
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		partition dim_year = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_year.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	table dim_partner
+
+		column partner_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: partner_key
+
+		column partner_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: partner_name
+
+		column un_partner_code
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: un_partner_code
+			formatString: 0
+
+		column iso3
+			dataType: string
+			summarizeBy: none
+			sourceColumn: iso3
+
+		column partner_type
+			dataType: string
+			summarizeBy: none
+			sourceColumn: partner_type
+
+		partition dim_partner = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_partner.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"partner_key", type text}, {"partner_name", type text}, {"un_partner_code", Int64.Type}, {"iso3", type text}, {"partner_type", type text}}, "en-US")
+				in
+					Typed
+
+	table dim_hs_product
+
+		column product_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: product_key
+
+		column classification
+			dataType: string
+			summarizeBy: none
+			sourceColumn: classification
+
+		column hs_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: hs_code
+
+		column hs_level
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: hs_level
+			formatString: 0
+
+		column product_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: product_name
+
+		column hs4_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: hs4_code
+
+		column scope_note
+			dataType: string
+			summarizeBy: none
+			sourceColumn: scope_note
+
+		column parent_product_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: parent_product_key
+
+		partition dim_hs_product = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_hs_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"product_key", type text}, {"classification", type text}, {"hs_code", type text}, {"hs_level", Int64.Type}, {"product_name", type text}, {"hs4_code", type text}, {"scope_note", type text}, {"parent_product_key", type text}}, "en-US")
+				in
+					Typed
+
+	table dim_flow
+
+		column flow_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: flow_key
+
+		column flow_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: flow_name
+
+		partition dim_flow = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_flow.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"flow_key", type text}, {"flow_name", type text}}, "en-US")
+				in
+					Typed
+
+	table dim_source
+
+		column source_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_key
+
+		column publisher
+			dataType: string
+			summarizeBy: none
+			sourceColumn: publisher
+
+		column file_path
+			dataType: string
+			summarizeBy: none
+			sourceColumn: file_path
+
+		column url
+			dataType: string
+			summarizeBy: none
+			sourceColumn: url
+
+		column coverage
+			dataType: string
+			summarizeBy: none
+			sourceColumn: coverage
+
+		column grain
+			dataType: string
+			summarizeBy: none
+			sourceColumn: grain
+
+		column units
+			dataType: string
+			summarizeBy: none
+			sourceColumn: units
+
+		column notes
+			dataType: string
+			summarizeBy: none
+			sourceColumn: notes
+
+		column access_date
+			dataType: string
+			summarizeBy: none
+			sourceColumn: access_date
+
+		column publication_status
+			dataType: string
+			summarizeBy: none
+			sourceColumn: publication_status
+
+		partition dim_source = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_source.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"source_key", type text}, {"publisher", type text}, {"file_path", type text}, {"url", type text}, {"coverage", type text}, {"grain", type text}, {"units", type text}, {"notes", type text}, {"access_date", type text}, {"publication_status", type text}}, "en-US")
+				in
+					Typed
+
+	table dim_report_product_group
+
+		column report_group_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: report_group_key
+
+		column group_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: group_name
+
+		column scope_note
+			dataType: string
+			summarizeBy: none
+			sourceColumn: scope_note
+
+		partition dim_report_product_group = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_report_product_group.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"report_group_key", type text}, {"group_name", type text}, {"scope_note", type text}}, "en-US")
+				in
+					Typed
+
+	table dim_sector_series
+
+		column sector_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: sector_key
+
+		column sector_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: sector_name
+
+		column series_role
+			dataType: string
+			summarizeBy: none
+			sourceColumn: series_role
+
+		partition dim_sector_series = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_sector_series.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"sector_key", type text}, {"sector_name", type text}, {"series_role", type text}}, "en-US")
+				in
+					Typed
+
+	table dim_project
+
+		column project_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: project_key
+
+		column project_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: project_name
+
+		column location
+			dataType: string
+			summarizeBy: none
+			sourceColumn: location
+
+		column investor
+			dataType: string
+			summarizeBy: none
+			sourceColumn: investor
+
+		column technology
+			dataType: string
+			summarizeBy: none
+			sourceColumn: technology
+
+		partition dim_project = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_project.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"project_key", type text}, {"project_name", type text}, {"location", type text}, {"investor", type text}, {"technology", type text}}, "en-US")
+				in
+					Typed
+
+	table fact_morocco_caf_import
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		column product_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: product_key
+
+		column partner_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: partner_key
+
+		column flow_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: flow_key
+
+		column source_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_key
+
+		column source_row
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+			isHidden
+			formatString: 0
+
+		column source_partner_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_partner_label
+
+		column source_product_label
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_product_label
+
+		column trade_value_mad_milli
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: trade_value_mad_milli
+			formatString: 0
+
+		column net_weight_kg_milli
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: net_weight_kg_milli
+			formatString: 0
+
+		partition fact_morocco_caf_import = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_morocco_caf_import.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"product_key", type text}, {"partner_key", type text}, {"flow_key", type text}, {"source_key", type text}, {"source_row", Int64.Type}, {"source_partner_label", type text}, {"source_product_label", type text}, {"trade_value_mad_milli", Int64.Type}, {"net_weight_kg_milli", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	table fact_comtrade_bilateral
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		column product_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: product_key
+
+		column partner_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: partner_key
+
+		column flow_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: flow_key
+
+		column source_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_key
+
+		column source_row
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+			isHidden
+			formatString: 0
+
+		column trade_value_usd_milli
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: trade_value_usd_milli
+			formatString: 0
+
+		column net_weight_kg_milli
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: net_weight_kg_milli
+			formatString: 0
+
+		column net_weight_estimated
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: net_weight_estimated
+			formatString: 0
+
+		column quantity_milli
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: quantity_milli
+			formatString: 0
+
+		column quantity_unit_code
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: quantity_unit_code
+			formatString: 0
+
+		column quantity_estimated
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: quantity_estimated
+			formatString: 0
+
+		column is_reported
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: is_reported
+			formatString: 0
+
+		column is_aggregate
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: is_aggregate
+			formatString: 0
+
+		partition fact_comtrade_bilateral = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_comtrade_bilateral.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"product_key", type text}, {"partner_key", type text}, {"flow_key", type text}, {"source_key", type text}, {"source_row", Int64.Type}, {"trade_value_usd_milli", Int64.Type}, {"net_weight_kg_milli", Int64.Type}, {"net_weight_estimated", Int64.Type}, {"quantity_milli", Int64.Type}, {"quantity_unit_code", Int64.Type}, {"quantity_estimated", Int64.Type}, {"is_reported", Int64.Type}, {"is_aggregate", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	table fact_comtrade_world
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		column product_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: product_key
+
+		column flow_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: flow_key
+
+		column source_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_key
+
+		column source_row
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+			isHidden
+			formatString: 0
+
+		column trade_value_usd_milli
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: trade_value_usd_milli
+			formatString: 0
+
+		column net_weight_kg_milli
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: net_weight_kg_milli
+			formatString: 0
+
+		column net_weight_estimated
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: net_weight_estimated
+			formatString: 0
+
+		column quantity_milli
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: quantity_milli
+			formatString: 0
+
+		column quantity_unit_code
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: quantity_unit_code
+			formatString: 0
+
+		column quantity_estimated
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: quantity_estimated
+			formatString: 0
+
+		column is_reported
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: is_reported
+			formatString: 0
+
+		column is_aggregate
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: is_aggregate
+			formatString: 0
+
+		partition fact_comtrade_world = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_comtrade_world.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"product_key", type text}, {"flow_key", type text}, {"source_key", type text}, {"source_row", Int64.Type}, {"trade_value_usd_milli", Int64.Type}, {"net_weight_kg_milli", Int64.Type}, {"net_weight_estimated", Int64.Type}, {"quantity_milli", Int64.Type}, {"quantity_unit_code", Int64.Type}, {"quantity_estimated", Int64.Type}, {"is_reported", Int64.Type}, {"is_aggregate", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	table fact_report_partner_trade
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		column report_group_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: report_group_key
+
+		column partner_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: partner_key
+
+		column flow_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: flow_key
+
+		column trade_value_million_mad
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: trade_value_million_mad
+			formatString: 0
+
+		column partner_is_residual
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: partner_is_residual
+			formatString: 0
+
+		column source_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_key
+
+		column source_table
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_table
+			isHidden
+
+		column printed_page
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: printed_page
+			isHidden
+			formatString: 0
+
+		column source_row
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+			isHidden
+			formatString: 0
+
+		partition fact_report_partner_trade = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_report_partner_trade.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"report_group_key", type text}, {"partner_key", type text}, {"flow_key", type text}, {"trade_value_million_mad", Int64.Type}, {"partner_is_residual", Int64.Type}, {"source_key", type text}, {"source_table", type text}, {"printed_page", Int64.Type}, {"source_row", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	table fact_sector_export
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		column sector_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: sector_key
+
+		column export_value_million_mad
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: export_value_million_mad
+			formatString: 0
+
+		column source_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_key
+
+		column source_table
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_table
+			isHidden
+
+		column printed_page
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: printed_page
+			isHidden
+			formatString: 0
+
+		column source_row
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+			isHidden
+			formatString: 0
+
+		partition fact_sector_export = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_sector_export.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"sector_key", type text}, {"export_value_million_mad", Int64.Type}, {"source_key", type text}, {"source_table", type text}, {"printed_page", Int64.Type}, {"source_row", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	table fact_vehicle_production
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		column country_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: country_key
+
+		column vehicles_produced
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: vehicles_produced
+			formatString: 0
+
+		column scope
+			dataType: string
+			summarizeBy: none
+			sourceColumn: scope
+
+		column source_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_key
+
+		column source_row
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+			isHidden
+			formatString: 0
+
+		partition fact_vehicle_production = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_vehicle_production.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"country_key", type text}, {"vehicles_produced", Int64.Type}, {"scope", type text}, {"source_key", type text}, {"source_row", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	table fact_industrial_milestone
+
+		column project_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: project_key
+
+		column event_date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: event_date
+			formatString: yyyy-MM-dd
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		column event_status
+			dataType: string
+			summarizeBy: none
+			sourceColumn: event_status
+
+		column capacity_value
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: capacity_value
+			formatString: 0
+
+		column capacity_unit
+			dataType: string
+			summarizeBy: none
+			sourceColumn: capacity_unit
+
+		column capacity_status
+			dataType: string
+			summarizeBy: none
+			sourceColumn: capacity_status
+
+		column source_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_key
+
+		column capacity_source_url
+			dataType: string
+			summarizeBy: none
+			sourceColumn: capacity_source_url
+
+		column note
+			dataType: string
+			summarizeBy: none
+			sourceColumn: note
+
+		column source_row
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: source_row
+			isHidden
+			formatString: 0
+
+		partition fact_industrial_milestone = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_industrial_milestone.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"project_key", type text}, {"event_date", type datetime}, {"year", Int64.Type}, {"event_status", type text}, {"capacity_value", Int64.Type}, {"capacity_unit", type text}, {"capacity_status", type text}, {"source_key", type text}, {"capacity_source_url", type text}, {"note", type text}, {"source_row", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	table audit_report_partition_total
+
+		column year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: year
+			formatString: 0
+
+		column flow_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: flow_key
+
+		column report_group_key
+			dataType: string
+			summarizeBy: none
+			sourceColumn: report_group_key
+
+		column published_total_million_mad
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: published_total_million_mad
+			formatString: 0
+
+		column source_table
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source_table
+			isHidden
+
+		partition audit_report_partition_total = m
+			mode: import
+			source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\audit_report_partition_total.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"flow_key", type text}, {"report_group_key", type text}, {"published_total_million_mad", Int64.Type}, {"source_table", type text}}, "en-US")
+				in
+					Typed
+
+	relationship bb54b1b7-a410-5325-bbb9-0d0444e16e46
+		fromColumn: fact_morocco_caf_import.year
+		toColumn: dim_year.year
+
+	relationship 92c46de3-4c61-5595-a6dd-31220add2fb1
+		fromColumn: fact_morocco_caf_import.product_key
+		toColumn: dim_hs_product.product_key
+
+	relationship 99284c3f-79f1-5961-a813-6698a950bd5b
+		fromColumn: fact_morocco_caf_import.partner_key
+		toColumn: dim_partner.partner_key
+
+	relationship 9465dbf0-a898-511f-859d-4f0debd3bec7
+		fromColumn: fact_morocco_caf_import.flow_key
+		toColumn: dim_flow.flow_key
+
+	relationship d32fc055-34b7-5f72-ae66-b2f8a6883e92
+		fromColumn: fact_morocco_caf_import.source_key
+		toColumn: dim_source.source_key
+
+	relationship c17b6965-e027-5ada-af2c-af641f426984
+		fromColumn: fact_comtrade_bilateral.year
+		toColumn: dim_year.year
+
+	relationship 4d324037-071b-56db-b913-60aa3b64b62d
+		fromColumn: fact_comtrade_bilateral.product_key
+		toColumn: dim_hs_product.product_key
+
+	relationship 0a970163-4f79-5f41-b499-0727a6773f28
+		fromColumn: fact_comtrade_bilateral.partner_key
+		toColumn: dim_partner.partner_key
+
+	relationship 2994dc13-7f6d-550d-a0d8-e23db9bb3a4c
+		fromColumn: fact_comtrade_bilateral.flow_key
+		toColumn: dim_flow.flow_key
+
+	relationship b115243e-c491-55e3-b770-2bf3a30b08ef
+		fromColumn: fact_comtrade_bilateral.source_key
+		toColumn: dim_source.source_key
+
+	relationship 1f5c2274-6762-5471-81b1-fc6ddfcd0101
+		fromColumn: fact_comtrade_world.year
+		toColumn: dim_year.year
+
+	relationship 632a2481-78b7-5f51-be73-f7a637a7b338
+		fromColumn: fact_comtrade_world.product_key
+		toColumn: dim_hs_product.product_key
+
+	relationship 44f08a0f-ab30-52a1-af9b-3232d8d5af31
+		fromColumn: fact_comtrade_world.flow_key
+		toColumn: dim_flow.flow_key
+
+	relationship b7bd2235-6250-550a-b8d1-7f91157bea2d
+		fromColumn: fact_comtrade_world.source_key
+		toColumn: dim_source.source_key
+
+	relationship ebddaf49-2647-5ab7-83a7-8f26ad9b4f38
+		fromColumn: fact_report_partner_trade.year
+		toColumn: dim_year.year
+
+	relationship 56ba66b3-3288-5d63-8106-34407715e7b0
+		fromColumn: fact_report_partner_trade.report_group_key
+		toColumn: dim_report_product_group.report_group_key
+
+	relationship 843020d9-ac3c-5e37-96d1-b6857c9a4bbe
+		fromColumn: fact_report_partner_trade.partner_key
+		toColumn: dim_partner.partner_key
+
+	relationship 25cf226a-c424-575c-ad55-672e94bca82e
+		fromColumn: fact_report_partner_trade.flow_key
+		toColumn: dim_flow.flow_key
+
+	relationship 799ea3a4-f5a2-530b-b7a1-84d6f5480fff
+		fromColumn: fact_report_partner_trade.source_key
+		toColumn: dim_source.source_key
+
+	relationship 6a1d6a85-b036-5031-a6ef-976c7c2d7ca9
+		fromColumn: fact_sector_export.year
+		toColumn: dim_year.year
+
+	relationship 291aff78-26b8-5dbd-b2d7-f658963d05ac
+		fromColumn: fact_sector_export.sector_key
+		toColumn: dim_sector_series.sector_key
+
+	relationship c8c28c94-39c9-5a45-b66f-a458d4b034a1
+		fromColumn: fact_sector_export.source_key
+		toColumn: dim_source.source_key
+
+	relationship 208e7741-8374-568e-a33d-72d6a4aa9224
+		fromColumn: fact_vehicle_production.year
+		toColumn: dim_year.year
+
+	relationship 6e42c3fd-30eb-538d-a53b-16bab94b7e37
+		fromColumn: fact_vehicle_production.country_key
+		toColumn: dim_partner.partner_key
+
+	relationship 5d03d133-8095-5746-b1b8-f3f1523635ff
+		fromColumn: fact_vehicle_production.source_key
+		toColumn: dim_source.source_key
+
+	relationship d0b43ed8-9893-59f3-850d-a0697111e274
+		fromColumn: fact_industrial_milestone.year
+		toColumn: dim_year.year
+
+	relationship 20e81354-2381-5511-b6df-9a3651dffa44
+		fromColumn: fact_industrial_milestone.project_key
+		toColumn: dim_project.project_key
+
+	relationship d01a0ed8-380b-5f4a-bf81-8881daab988e
+		fromColumn: fact_industrial_milestone.source_key
+		toColumn: dim_source.source_key
+
+	relationship 55c47aff-7188-5a52-b82f-9722359648b9
+		fromColumn: audit_report_partition_total.year
+		toColumn: dim_year.year
+
+	relationship 2c7d34ac-063c-5763-9237-dcd6c9c3d2fa
+		fromColumn: audit_report_partition_total.report_group_key
+		toColumn: dim_report_product_group.report_group_key
+
+	relationship f69ab2f2-dbe4-5d70-a87f-15cd38df7234
+		fromColumn: audit_report_partition_total.flow_key
+		toColumn: dim_flow.flow_key
+

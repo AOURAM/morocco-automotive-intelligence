@@ -1,0 +1,324 @@
+table fact_comtrade_bilateral
+	lineageTag: cd0f96cd-017d-430c-a3b6-bd80feb7feb7
+
+	measure 'WS UN import total million' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:850760") RETURN DIVIDE(CALCULATE([UN world USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="M", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN China import million' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:850760") RETURN DIVIDE(CALCULATE([UN China trade USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="M", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN China import share' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:850760") RETURN CALCULATE([UN China share], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="M", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS UN other imports million' = [WS UN import total million]-[WS UN China import million]
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN import top 3' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:850760") RETURN CALCULATE([UN top 3 bucket share], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="M", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS UN supplier million' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:850760") RETURN DIVIDE(CALCULATE([UN bilateral USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="M", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN supplier share' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:850760") RETURN CALCULATE([UN partner world share], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="M", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS UN supplier rank' = VAR v=[WS UN supplier million] RETURN IF(NOT ISBLANK(v),RANKX(ALL(dim_partner[partner_name]),[WS UN supplier million],v,DESC,DENSE))
+		formatString: 0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN top suppliers' = IF([WS UN supplier rank]<=10,[WS UN supplier million])
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN import trend million' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:850760") RETURN DIVIDE(CALCULATE([UN world USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="M", REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN China trend million' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:850760") RETURN DIVIDE(CALCULATE([UN China trade USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="M", REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+
+	measure 'WS Battery China share' = VAR y = SELECTEDVALUE(dim_year[year], 2024) RETURN CALCULATE([Battery China import share], REMOVEFILTERS(dim_year), dim_year[year] = y)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS Wiring China share' = VAR y = SELECTEDVALUE(dim_year[year], 2024) RETURN CALCULATE([Wiring sets China import share], REMOVEFILTERS(dim_year), dim_year[year] = y)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS EV China share' = VAR y = SELECTEDVALUE(dim_year[year], 2024) RETURN CALCULATE([Electric passenger cars China import share], REMOVEFILTERS(dim_year), dim_year[year] = y)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS UN export total million' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:8703") RETURN DIVIDE(CALCULATE([UN world USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="X", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN destination million' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:8703") RETURN DIVIDE(CALCULATE([UN bilateral USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="X", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN destination share' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:8703") RETURN CALCULATE([UN partner world share], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="X", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS UN export top 3' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:8703") RETURN CALCULATE([UN top 3 bucket share], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="X", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS UN export HHI upper' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:8703") RETURN CALCULATE([UN HHI upper bound], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="X", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h)
+		formatString: #,##0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN export unresolved share' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:8703") RETURN CALCULATE([UN unresolved share], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="X", REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS UN export rank' = VAR v=[WS UN destination million] RETURN IF(NOT ISBLANK(v),RANKX(ALL(dim_partner[partner_name]),[WS UN destination million],v,DESC,DENSE))
+		formatString: 0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN top destinations' = IF([WS UN export rank]<=10,[WS UN destination million])
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS UN export trend million' = VAR y=SELECTEDVALUE(dim_year[year],2024) VAR h=SELECTEDVALUE(dim_hs_product[product_key],"H6:8703") RETURN DIVIDE(CALCULATE([UN world USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key]="X", REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key]=h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+
+
+	/// Requires one HS item and one flow. Excludes World totals.
+	measure 'UN bilateral USD' = IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]), DIVIDE(SUM(fact_comtrade_bilateral[trade_value_usd_milli]), 1000))
+		formatString: #,##0.00
+		displayFolder: UN trade
+		lineageTag: a361ec29-a54d-4f89-9b61-8531e008a329
+
+	/// Partner value divided by independently published World value.
+	measure 'UN partner world share' = DIVIDE([UN bilateral USD], [UN world USD])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: UN concentration
+		lineageTag: 6d1cb743-4498-45e0-ad92-bbb0ff65c915
+
+	/// Select one HS item.
+	measure 'UN partner exports USD' = CALCULATE([UN bilateral USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "X")
+		formatString: #,##0.00
+		displayFolder: UN trade
+		lineageTag: 9040c28a-46f4-4877-a91c-6487519f8326
+
+	/// Partner exports divided by World exports, selected HS item.
+	measure 'UN export market share' = DIVIDE([UN partner exports USD], [UN world exports USD])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: UN concentration
+		lineageTag: 8861101b-9d1e-4a02-a31b-db9402603edc
+
+	/// China bilateral value, one selected HS item and flow.
+	measure 'UN China trade USD' = CALCULATE([UN bilateral USD], REMOVEFILTERS(dim_partner), dim_partner[partner_key] = "UN:156")
+		formatString: #,##0.00
+		displayFolder: China EV
+		lineageTag: e31c5669-4247-4d5a-a520-57c013603510
+
+	/// China share of selected HS item and flow.
+	measure 'UN China share' = DIVIDE([UN China trade USD], [UN world USD])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: China EV
+		lineageTag: ccbbda0b-498d-49df-b5c5-9d6b4fc438c9
+
+	/// Observed partner buckets, not a count of individual countries.
+	measure 'UN partner buckets' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, COUNTROWS(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v]))))
+		formatString: #,##0
+		displayFolder: UN concentration
+		lineageTag: 37667a63-1cbe-4b77-9a11-dc3a77f46501
+
+	/// Exactly three largest buckets; residual can be a bucket.
+	measure 'UN top 3 bucket share' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, DIVIDE(SUMX(TOPN(3, FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])), [@v], DESC, dim_partner[partner_key], ASC), [@v]), total))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: UN concentration
+		lineageTag: c7f24110-eac0-4367-a63d-5acd368c8e67
+
+	/// Residual buckets treated as one bucket; upper bound.
+	measure 'UN HHI upper bound' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])), POWER(DIVIDE([@v], total), 2)) * 10000)
+		formatString: 0.00
+		displayFolder: UN concentration
+		lineageTag: 61c67dfa-4c5c-42f5-83f6-b1d723fe3a2a
+
+	/// Only identified area shares squared; lower bound.
+	measure 'UN HHI lower bound' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner), dim_partner[partner_type] = "area"), NOT ISBLANK([@v])), POWER(DIVIDE([@v], total), 2)) * 10000)
+		formatString: 0.00
+		displayFolder: UN concentration
+		lineageTag: e58eaa5b-209a-443d-93f4-990fa39f62bd
+
+	/// Share outside identified area buckets.
+	measure 'UN unresolved share' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, 1 - DIVIDE(SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner), dim_partner[partner_type] = "area"), NOT ISBLANK([@v])), [@v]), total))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: UN concentration
+		lineageTag: be736479-7b15-4e96-ab2d-2f8c5d25a1f5
+
+	/// World imports; fixed HS code. Battery and wiring sets have non-EV uses.
+	measure 'Battery imports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:850760", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+		formatString: #,##0.00
+		displayFolder: China EV
+		lineageTag: d5cc46db-4356-4bc9-b350-2eb214349f08
+
+	/// Chinese origin imports; fixed HS code.
+	measure 'Battery China imports USD' = CALCULATE([UN China trade USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:850760", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+		formatString: #,##0.00
+		displayFolder: China EV
+		lineageTag: 1bca7fa6-9f8d-4d73-a7e8-d8f255ceadcd
+
+	/// Fixed HS code; not evidence of local procurement contracts.
+	measure 'Battery China import share' = DIVIDE([Battery China imports USD], [Battery imports USD])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: China EV
+		lineageTag: 8967b5f1-a86f-4793-9cfe-2e87f496024f
+
+	/// World imports; fixed HS code. Battery and wiring sets have non-EV uses.
+	measure 'Wiring sets imports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:854430", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+		formatString: #,##0.00
+		displayFolder: China EV
+		lineageTag: f3dc5204-f01a-42da-99b2-b48398a0adf1
+
+	/// Chinese origin imports; fixed HS code.
+	measure 'Wiring sets China imports USD' = CALCULATE([UN China trade USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:854430", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+		formatString: #,##0.00
+		displayFolder: China EV
+		lineageTag: ae99f718-97b5-4c80-be48-66c39d7009fd
+
+	/// Fixed HS code; not evidence of local procurement contracts.
+	measure 'Wiring sets China import share' = DIVIDE([Wiring sets China imports USD], [Wiring sets imports USD])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: China EV
+		lineageTag: 2b0d4b22-20b6-4226-9d58-40d47e16e3f4
+
+	/// World imports; fixed HS code. Battery and wiring sets have non-EV uses.
+	measure 'Electric passenger cars imports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:870380", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+		formatString: #,##0.00
+		displayFolder: China EV
+		lineageTag: 0e3356ea-42e3-44ca-83a0-ff47e2e39b3e
+
+	/// Chinese origin imports; fixed HS code.
+	measure 'Electric passenger cars China imports USD' = CALCULATE([UN China trade USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:870380", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+		formatString: #,##0.00
+		displayFolder: China EV
+		lineageTag: d80b3d43-5631-472f-8e85-580d9715a341
+
+	/// Fixed HS code; not evidence of local procurement contracts.
+	measure 'Electric passenger cars China import share' = DIVIDE([Electric passenger cars China imports USD], [Electric passenger cars imports USD])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: China EV
+		lineageTag: 25fa8473-7ac7-472f-bfad-9f1ad89d6ef3
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c9f97dd-91c3-495d-afe9-87a1bcd1d935
+		summarizeBy: none
+		sourceColumn: year
+
+	column product_key
+		dataType: string
+		lineageTag: b9de3aa9-3933-4c4c-8dba-4de493325563
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column partner_key
+		dataType: string
+		lineageTag: a09783f9-2cab-4a14-b122-4e35be976334
+		summarizeBy: none
+		sourceColumn: partner_key
+
+	column flow_key
+		dataType: string
+		lineageTag: b53e088a-43f1-4947-8948-3612485e2b1d
+		summarizeBy: none
+		sourceColumn: flow_key
+
+	column source_key
+		dataType: string
+		lineageTag: c14edb6d-66d8-4e1b-ba33-2709da8e1c25
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column source_row
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a303dff-3b4d-48bb-a66a-4726a3b6f8a4
+		summarizeBy: none
+		sourceColumn: source_row
+
+	column trade_value_usd_milli
+		dataType: int64
+		formatString: 0
+		lineageTag: 76771635-c869-4c64-9e8c-d887ada37440
+		summarizeBy: none
+		sourceColumn: trade_value_usd_milli
+
+	column net_weight_kg_milli
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c9c80a8-686f-46e2-b799-f7780b8475df
+		summarizeBy: none
+		sourceColumn: net_weight_kg_milli
+
+	column net_weight_estimated
+		dataType: int64
+		formatString: 0
+		lineageTag: f84deddb-bd8a-4d47-aa79-8f8facfabb7a
+		summarizeBy: none
+		sourceColumn: net_weight_estimated
+
+	column quantity_milli
+		dataType: int64
+		formatString: 0
+		lineageTag: 9842370b-80ca-4f2c-af30-ba60a258fa7a
+		summarizeBy: none
+		sourceColumn: quantity_milli
+
+	column quantity_unit_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 561f4dc0-18b8-40dd-b5df-29e222b21506
+		summarizeBy: none
+		sourceColumn: quantity_unit_code
+
+	column quantity_estimated
+		dataType: int64
+		formatString: 0
+		lineageTag: 31b22fcb-4e25-47a8-b372-dad16ef4b0ff
+		summarizeBy: none
+		sourceColumn: quantity_estimated
+
+	column is_reported
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a2e71f3-d913-410b-866b-9b67628989e7
+		summarizeBy: none
+		sourceColumn: is_reported
+
+	column is_aggregate
+		dataType: int64
+		formatString: 0
+		lineageTag: dac5f09e-5bf2-4882-95da-ae1e7d635663
+		summarizeBy: none
+		sourceColumn: is_aggregate
+
+	partition fact_comtrade_bilateral = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_comtrade_bilateral.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"product_key", type text}, {"partner_key", type text}, {"flow_key", type text}, {"source_key", type text}, {"source_row", Int64.Type}, {"trade_value_usd_milli", Int64.Type}, {"net_weight_kg_milli", Int64.Type}, {"net_weight_estimated", Int64.Type}, {"quantity_milli", Int64.Type}, {"quantity_unit_code", Int64.Type}, {"quantity_estimated", Int64.Type}, {"is_reported", Int64.Type}, {"is_aggregate", Int64.Type}}, "en-US")
+				in
+					Typed
+

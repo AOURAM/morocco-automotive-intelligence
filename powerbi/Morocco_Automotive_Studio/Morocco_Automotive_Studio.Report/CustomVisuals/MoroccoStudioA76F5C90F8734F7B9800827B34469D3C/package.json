@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0.0",
+  "visual": {
+    "name": "moroccoStudio",
+    "displayName": "Morocco Automotive Studio",
+    "guid": "MoroccoStudioA76F5C90F8734F7B9800827B34469D3C",
+    "visualClassName": "Visual",
+    "version": "1.0.0.0",
+    "description": "Interactive five-page automotive portfolio for Morocco.",
+    "supportUrl": "https://github.com/AOURAM",
+    "gitHubUrl": ""
+  },
+  "author": {
+    "name": "Maroua El Messari",
+    "email": "portfolio@example.invalid"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/MoroccoStudioA76F5C90F8734F7B9800827B34469D3C.pbiviz.json"
+    }
+  ],
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

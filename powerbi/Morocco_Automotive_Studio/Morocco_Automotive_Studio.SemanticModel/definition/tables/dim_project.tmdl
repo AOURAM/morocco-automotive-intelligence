@@ -1,0 +1,44 @@
+table dim_project
+	lineageTag: c16b3918-11ac-4f42-bc9c-6d6ae362e6f0
+
+	column project_key
+		dataType: string
+		lineageTag: 364c377c-0716-4247-96c7-44720471aa22
+		summarizeBy: none
+		sourceColumn: project_key
+
+	column project_name
+		dataType: string
+		lineageTag: d9b1d47f-4755-4db2-b999-d2ba3a32dfd1
+		summarizeBy: none
+		sourceColumn: project_name
+
+	column location
+		dataType: string
+		lineageTag: 2174687e-c737-4ce8-bc2c-a1d8cf981fc6
+		summarizeBy: none
+		sourceColumn: location
+
+	column investor
+		dataType: string
+		lineageTag: 56b000b9-7d05-460e-aa4d-38b6b88564ba
+		summarizeBy: none
+		sourceColumn: investor
+
+	column technology
+		dataType: string
+		lineageTag: 0a91e3b2-54b4-478c-801b-cc179c38c40b
+		summarizeBy: none
+		sourceColumn: technology
+
+	partition dim_project = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_project.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"project_key", type text}, {"project_name", type text}, {"location", type text}, {"investor", type text}, {"technology", type text}}, "en-US")
+				in
+					Typed
+

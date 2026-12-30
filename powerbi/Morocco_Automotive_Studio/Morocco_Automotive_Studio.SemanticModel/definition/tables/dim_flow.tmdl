@@ -1,0 +1,26 @@
+table dim_flow
+	lineageTag: 9bd25a8c-1ced-4c18-b01e-dfe4aae63359
+
+	column flow_key
+		dataType: string
+		lineageTag: fd8d6f45-5e88-47ba-8c8c-3c99be0fcdad
+		summarizeBy: none
+		sourceColumn: flow_key
+
+	column flow_name
+		dataType: string
+		lineageTag: 2f43eede-4c94-49ea-913f-63c3a301e618
+		summarizeBy: none
+		sourceColumn: flow_name
+
+	partition dim_flow = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_flow.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"flow_key", type text}, {"flow_name", type text}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,49 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+annotation PBI_QueryOrder = ["dim_year","dim_partner","dim_hs_product","dim_flow","dim_source","dim_report_product_group","dim_sector_series","dim_project","fact_morocco_caf_import","fact_comtrade_bilateral","fact_comtrade_world","fact_report_partner_trade","fact_sector_export","fact_vehicle_production","fact_industrial_milestone","audit_report_partition_total","scenario_reallocation"]
+
+ref table dim_year
+ref table dim_partner
+ref table dim_hs_product
+ref table dim_flow
+ref table dim_source
+ref table dim_report_product_group
+ref table dim_sector_series
+ref table dim_project
+ref table fact_morocco_caf_import
+ref table fact_comtrade_bilateral
+ref table fact_comtrade_world
+ref table fact_report_partner_trade
+ref table fact_sector_export
+ref table fact_vehicle_production
+ref table fact_industrial_milestone
+ref table audit_report_partition_total
+ref table scenario_reallocation
+
+ref table ws_dot_grid
+
+ref table ws_visual_categories
+
+ref table ws_exec_year
+
+ref table ws_strategy
+
+ref table allocation_pool
+
+ref table origin_limit
+
+ref table StudioFeed
+
+ref cultureInfo en-US
+

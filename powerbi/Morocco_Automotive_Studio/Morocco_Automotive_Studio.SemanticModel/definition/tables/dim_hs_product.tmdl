@@ -1,0 +1,63 @@
+table dim_hs_product
+	lineageTag: 414b68b8-2295-4f8e-b038-a8846c80f0d8
+
+	column product_key
+		dataType: string
+		lineageTag: a6337986-b0db-42c0-9837-34f79561c0d8
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column classification
+		dataType: string
+		lineageTag: e046d744-6719-42e3-adea-f4ae5c8c7098
+		summarizeBy: none
+		sourceColumn: classification
+
+	column hs_code
+		dataType: string
+		lineageTag: 6372ff58-39bc-48b1-aa16-fc990d81ad08
+		summarizeBy: none
+		sourceColumn: hs_code
+
+	column hs_level
+		dataType: int64
+		formatString: 0
+		lineageTag: 204960e5-1595-4e83-b050-a4e055a07d53
+		summarizeBy: none
+		sourceColumn: hs_level
+
+	column product_name
+		dataType: string
+		lineageTag: 517f108b-ae15-4394-b099-b91ef73ee989
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column hs4_code
+		dataType: string
+		lineageTag: b66641ba-9486-4104-95ee-feac64bfe51d
+		summarizeBy: none
+		sourceColumn: hs4_code
+
+	column scope_note
+		dataType: string
+		lineageTag: 9a4be334-4e95-4ae7-9e3f-e7f1ade97a9e
+		summarizeBy: none
+		sourceColumn: scope_note
+
+	column parent_product_key
+		dataType: string
+		lineageTag: a2226d62-b0cf-4592-8be4-42229a31b498
+		summarizeBy: none
+		sourceColumn: parent_product_key
+
+	partition dim_hs_product = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_hs_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"product_key", type text}, {"classification", type text}, {"hs_code", type text}, {"hs_level", Int64.Type}, {"product_name", type text}, {"hs4_code", type text}, {"scope_note", type text}, {"parent_product_key", type text}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,124 @@
+relationship bb54b1b7-a410-5325-bbb9-0d0444e16e46
+	fromColumn: fact_morocco_caf_import.year
+	toColumn: dim_year.year
+
+relationship 92c46de3-4c61-5595-a6dd-31220add2fb1
+	fromColumn: fact_morocco_caf_import.product_key
+	toColumn: dim_hs_product.product_key
+
+relationship 99284c3f-79f1-5961-a813-6698a950bd5b
+	fromColumn: fact_morocco_caf_import.partner_key
+	toColumn: dim_partner.partner_key
+
+relationship 9465dbf0-a898-511f-859d-4f0debd3bec7
+	fromColumn: fact_morocco_caf_import.flow_key
+	toColumn: dim_flow.flow_key
+
+relationship d32fc055-34b7-5f72-ae66-b2f8a6883e92
+	fromColumn: fact_morocco_caf_import.source_key
+	toColumn: dim_source.source_key
+
+relationship c17b6965-e027-5ada-af2c-af641f426984
+	fromColumn: fact_comtrade_bilateral.year
+	toColumn: dim_year.year
+
+relationship 4d324037-071b-56db-b913-60aa3b64b62d
+	fromColumn: fact_comtrade_bilateral.product_key
+	toColumn: dim_hs_product.product_key
+
+relationship 0a970163-4f79-5f41-b499-0727a6773f28
+	fromColumn: fact_comtrade_bilateral.partner_key
+	toColumn: dim_partner.partner_key
+
+relationship 2994dc13-7f6d-550d-a0d8-e23db9bb3a4c
+	fromColumn: fact_comtrade_bilateral.flow_key
+	toColumn: dim_flow.flow_key
+
+relationship b115243e-c491-55e3-b770-2bf3a30b08ef
+	fromColumn: fact_comtrade_bilateral.source_key
+	toColumn: dim_source.source_key
+
+relationship 1f5c2274-6762-5471-81b1-fc6ddfcd0101
+	fromColumn: fact_comtrade_world.year
+	toColumn: dim_year.year
+
+relationship 632a2481-78b7-5f51-be73-f7a637a7b338
+	fromColumn: fact_comtrade_world.product_key
+	toColumn: dim_hs_product.product_key
+
+relationship 44f08a0f-ab30-52a1-af9b-3232d8d5af31
+	fromColumn: fact_comtrade_world.flow_key
+	toColumn: dim_flow.flow_key
+
+relationship b7bd2235-6250-550a-b8d1-7f91157bea2d
+	fromColumn: fact_comtrade_world.source_key
+	toColumn: dim_source.source_key
+
+relationship ebddaf49-2647-5ab7-83a7-8f26ad9b4f38
+	fromColumn: fact_report_partner_trade.year
+	toColumn: dim_year.year
+
+relationship 56ba66b3-3288-5d63-8106-34407715e7b0
+	fromColumn: fact_report_partner_trade.report_group_key
+	toColumn: dim_report_product_group.report_group_key
+
+relationship 843020d9-ac3c-5e37-96d1-b6857c9a4bbe
+	fromColumn: fact_report_partner_trade.partner_key
+	toColumn: dim_partner.partner_key
+
+relationship 25cf226a-c424-575c-ad55-672e94bca82e
+	fromColumn: fact_report_partner_trade.flow_key
+	toColumn: dim_flow.flow_key
+
+relationship 799ea3a4-f5a2-530b-b7a1-84d6f5480fff
+	fromColumn: fact_report_partner_trade.source_key
+	toColumn: dim_source.source_key
+
+relationship 6a1d6a85-b036-5031-a6ef-976c7c2d7ca9
+	fromColumn: fact_sector_export.year
+	toColumn: dim_year.year
+
+relationship 291aff78-26b8-5dbd-b2d7-f658963d05ac
+	fromColumn: fact_sector_export.sector_key
+	toColumn: dim_sector_series.sector_key
+
+relationship c8c28c94-39c9-5a45-b66f-a458d4b034a1
+	fromColumn: fact_sector_export.source_key
+	toColumn: dim_source.source_key
+
+relationship 208e7741-8374-568e-a33d-72d6a4aa9224
+	fromColumn: fact_vehicle_production.year
+	toColumn: dim_year.year
+
+relationship 6e42c3fd-30eb-538d-a53b-16bab94b7e37
+	fromColumn: fact_vehicle_production.country_key
+	toColumn: dim_partner.partner_key
+
+relationship 5d03d133-8095-5746-b1b8-f3f1523635ff
+	fromColumn: fact_vehicle_production.source_key
+	toColumn: dim_source.source_key
+
+relationship d0b43ed8-9893-59f3-850d-a0697111e274
+	fromColumn: fact_industrial_milestone.year
+	toColumn: dim_year.year
+
+relationship 20e81354-2381-5511-b6df-9a3651dffa44
+	fromColumn: fact_industrial_milestone.project_key
+	toColumn: dim_project.project_key
+
+relationship d01a0ed8-380b-5f4a-bf81-8881daab988e
+	fromColumn: fact_industrial_milestone.source_key
+	toColumn: dim_source.source_key
+
+relationship 55c47aff-7188-5a52-b82f-9722359648b9
+	fromColumn: audit_report_partition_total.year
+	toColumn: dim_year.year
+
+relationship 2c7d34ac-063c-5763-9237-dcd6c9c3d2fa
+	fromColumn: audit_report_partition_total.report_group_key
+	toColumn: dim_report_product_group.report_group_key
+
+relationship f69ab2f2-dbe4-5d70-a87f-15cd38df7234
+	fromColumn: audit_report_partition_total.flow_key
+	toColumn: dim_flow.flow_key
+

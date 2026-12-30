@@ -1,0 +1,133 @@
+table fact_comtrade_world
+	lineageTag: 3c2864dd-eaa7-4f68-b7fe-8441cf276ed9
+
+	/// Requires exactly one HS item and one flow; prevents overlapping HS aggregation.
+	measure 'UN world USD' = IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]), DIVIDE(SUM(fact_comtrade_world[trade_value_usd_milli]), 1000))
+		formatString: #,##0.00
+		displayFolder: UN trade
+		lineageTag: 761c48e2-aa79-4f5b-9602-5521a822babf
+
+	/// World import value; select one HS item.
+	measure 'UN world imports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+		formatString: #,##0.00
+		displayFolder: UN trade
+		lineageTag: b113aa86-b568-4cd7-8ec9-194d0e1d1196
+
+	/// World export value; select one HS item.
+	measure 'UN world exports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "X")
+		formatString: #,##0.00
+		displayFolder: UN trade
+		lineageTag: fef29e43-131c-4cb4-8c7e-312e0f3caa30
+
+	/// Prior calendar year; missing periods remain blank.
+	measure 'UN world exports YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [UN world exports USD] VAR prev = CALCULATE([UN world exports USD], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: UN trade
+		lineageTag: dfc51b83-82f1-49bb-9bd0-0241961eb213
+
+	/// Prior calendar year; missing periods remain blank.
+	measure 'UN world imports YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [UN world imports USD] VAR prev = CALCULATE([UN world imports USD], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: UN trade
+		lineageTag: 6d6cd472-7509-4607-a9fc-69d2c8a4d991
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a04e88c-4adf-4443-9263-41d5663c2dd8
+		summarizeBy: none
+		sourceColumn: year
+
+	column product_key
+		dataType: string
+		lineageTag: 50f54312-9f17-447b-8345-bf900aa9519f
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column flow_key
+		dataType: string
+		lineageTag: aaaf3230-2349-4648-afd1-4cef6e4872a5
+		summarizeBy: none
+		sourceColumn: flow_key
+
+	column source_key
+		dataType: string
+		lineageTag: 6e4049bc-c425-4b57-b4d6-b01ed87a52ae
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column source_row
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4114a07a-d36f-4b7d-828a-3cfd58d69b60
+		summarizeBy: none
+		sourceColumn: source_row
+
+	column trade_value_usd_milli
+		dataType: int64
+		formatString: 0
+		lineageTag: 1780790f-ae37-4c6a-9e2b-f3b68f55ee9b
+		summarizeBy: none
+		sourceColumn: trade_value_usd_milli
+
+	column net_weight_kg_milli
+		dataType: int64
+		formatString: 0
+		lineageTag: ced56b7f-6b3a-4776-97e5-3af1e2795946
+		summarizeBy: none
+		sourceColumn: net_weight_kg_milli
+
+	column net_weight_estimated
+		dataType: int64
+		formatString: 0
+		lineageTag: e4ed8885-d210-4cd4-a37d-f1af160f9938
+		summarizeBy: none
+		sourceColumn: net_weight_estimated
+
+	column quantity_milli
+		dataType: int64
+		formatString: 0
+		lineageTag: 070110cb-3417-4a1e-b810-be745b8fee6c
+		summarizeBy: none
+		sourceColumn: quantity_milli
+
+	column quantity_unit_code
+		dataType: int64
+		formatString: 0
+		lineageTag: ebabb16b-2e1e-4f6f-bbda-85e9296d9c42
+		summarizeBy: none
+		sourceColumn: quantity_unit_code
+
+	column quantity_estimated
+		dataType: int64
+		formatString: 0
+		lineageTag: bba4c4db-8f70-4879-ae81-63470c56b7bf
+		summarizeBy: none
+		sourceColumn: quantity_estimated
+
+	column is_reported
+		dataType: int64
+		formatString: 0
+		lineageTag: ed044fcb-54e0-46a1-bc45-4458e6fb76f0
+		summarizeBy: none
+		sourceColumn: is_reported
+
+	column is_aggregate
+		dataType: int64
+		formatString: 0
+		lineageTag: 64165037-69cc-4153-bedc-400d8eb1a2dc
+		summarizeBy: none
+		sourceColumn: is_aggregate
+
+	partition fact_comtrade_world = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_comtrade_world.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"product_key", type text}, {"flow_key", type text}, {"source_key", type text}, {"source_row", Int64.Type}, {"trade_value_usd_milli", Int64.Type}, {"net_weight_kg_milli", Int64.Type}, {"net_weight_estimated", Int64.Type}, {"quantity_milli", Int64.Type}, {"quantity_unit_code", Int64.Type}, {"quantity_estimated", Int64.Type}, {"is_reported", Int64.Type}, {"is_aggregate", Int64.Type}}, "en-US")
+				in
+					Typed
+

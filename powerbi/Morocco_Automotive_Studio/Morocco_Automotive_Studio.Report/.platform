@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Morocco_Automotive_Studio"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "de30a9b5-dcf8-4a80-bf7e-dc301c6f36e8"
+  }
+}

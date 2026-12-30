@@ -1,0 +1,97 @@
+table fact_industrial_milestone
+	lineageTag: 9fb4c66f-0e84-40d3-a53b-e25832dd1317
+
+	/// Count of documented events, not operating factories.
+	measure 'Industrial milestones' = COUNTROWS(fact_industrial_milestone)
+		formatString: #,##0
+		displayFolder: Industrial milestones
+		lineageTag: 590d19d7-f82c-4b9d-b446-af606ce01448
+
+	/// Projects with documented milestones in selected period.
+	measure 'Industrial projects' = DISTINCTCOUNT(fact_industrial_milestone[project_key])
+		formatString: #,##0
+		displayFolder: Industrial milestones
+		lineageTag: da757b39-5f78-4dcb-8b81-3ba6fe02604a
+
+	column project_key
+		dataType: string
+		lineageTag: ab1d5aeb-4eab-4506-89d2-7b4cb02d111c
+		summarizeBy: none
+		sourceColumn: project_key
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: f87b689a-5761-4aca-acaf-e90dbc062980
+		summarizeBy: none
+		sourceColumn: event_date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f720c948-bd2a-4b29-a072-dd2459fc1b25
+		summarizeBy: none
+		sourceColumn: year
+
+	column event_status
+		dataType: string
+		lineageTag: caebf30a-e9e6-47c1-a294-242cfb984537
+		summarizeBy: none
+		sourceColumn: event_status
+
+	column capacity_value
+		dataType: int64
+		formatString: 0
+		lineageTag: 55680ac2-c365-4eeb-a577-4e1b707163c3
+		summarizeBy: none
+		sourceColumn: capacity_value
+
+	column capacity_unit
+		dataType: string
+		lineageTag: 99ac1fd7-f014-487a-9bb9-761440e0f42c
+		summarizeBy: none
+		sourceColumn: capacity_unit
+
+	column capacity_status
+		dataType: string
+		lineageTag: 1a97f65a-fcad-4484-b4e7-19736d9b8c96
+		summarizeBy: none
+		sourceColumn: capacity_status
+
+	column source_key
+		dataType: string
+		lineageTag: da43e124-737e-45b1-a6bc-95d4be557bea
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column capacity_source_url
+		dataType: string
+		lineageTag: 739c749f-40e7-4250-a862-c988fbf95d6b
+		summarizeBy: none
+		sourceColumn: capacity_source_url
+
+	column note
+		dataType: string
+		lineageTag: fc6fdaa7-3604-499e-92e9-e59380f5bc0e
+		summarizeBy: none
+		sourceColumn: note
+
+	column source_row
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 26d32b39-22d8-4f9c-a664-e420e830753b
+		summarizeBy: none
+		sourceColumn: source_row
+
+	partition fact_industrial_milestone = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_industrial_milestone.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"project_key", type text}, {"event_date", type datetime}, {"year", Int64.Type}, {"event_status", type text}, {"capacity_value", Int64.Type}, {"capacity_unit", type text}, {"capacity_status", type text}, {"source_key", type text}, {"capacity_source_url", type text}, {"note", type text}, {"source_row", Int64.Type}}, "en-US")
+				in
+					Typed
+

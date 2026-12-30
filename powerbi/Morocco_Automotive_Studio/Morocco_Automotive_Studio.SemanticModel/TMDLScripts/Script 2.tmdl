@@ -1,0 +1,310 @@
+createOrReplace
+
+	ref table fact_sector_export
+		/// Official sector series; million MAD. Fixed series, not additive across sectors.
+		measure 'Automotive exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "automotive_sector")
+			formatString: #,##0.00
+			displayFolder: Industry
+
+		/// Official sector series; million MAD. Fixed series, not additive across sectors.
+		measure 'National exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "all_exports")
+			formatString: #,##0.00
+			displayFolder: Industry
+
+		/// Official sector series; million MAD. Fixed series, not additive across sectors.
+		measure 'Construction exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "construction")
+			formatString: #,##0.00
+			displayFolder: Industry
+
+		/// Official sector series; million MAD. Fixed series, not additive across sectors.
+		measure 'Wiring exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "wiring")
+			formatString: #,##0.00
+			displayFolder: Industry
+
+		/// Official sector series; million MAD. Fixed series, not additive across sectors.
+		measure 'Powertrain exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "powertrain")
+			formatString: #,##0.00
+			displayFolder: Industry
+
+		/// Official automotive sector divided by national exports.
+		measure 'Automotive share of national exports' = DIVIDE([Automotive exports MAD million], [National exports MAD million])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Industry
+
+		/// Prior calendar year; missing periods remain blank.
+		measure 'Automotive exports YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [Automotive exports MAD million] VAR prev = CALCULATE([Automotive exports MAD million], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Industry
+
+	ref table fact_vehicle_production
+		/// OICA total Morocco vehicle production; missing years stay blank.
+		measure 'Vehicles produced' = CALCULATE(SUM(fact_vehicle_production[vehicles_produced]), REMOVEFILTERS(dim_partner), fact_vehicle_production[country_key] = "UN:504", fact_vehicle_production[scope] = "All vehicles")
+			formatString: #,##0
+			displayFolder: Industry
+
+		/// Prior calendar year; missing periods remain blank.
+		measure 'Vehicle production YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [Vehicles produced] VAR prev = CALCULATE([Vehicles produced], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Industry
+
+	ref table fact_morocco_caf_import
+		/// Office des Changes HS87 CAF query; not all national imports.
+		measure 'CAF imports MAD' = DIVIDE(SUM(fact_morocco_caf_import[trade_value_mad_milli]), 1000)
+			formatString: #,##0.00
+			displayFolder: CAF imports
+
+		/// MAD millions.
+		measure 'CAF imports MAD million' = DIVIDE([CAF imports MAD], 1000000)
+			formatString: #,##0.00
+			displayFolder: CAF imports
+
+		/// All partner buckets in current product and year context.
+		measure 'CAF market total MAD' = CALCULATE([CAF imports MAD], REMOVEFILTERS(dim_partner))
+			formatString: #,##0.00
+			displayFolder: CAF concentration
+
+		/// Includes other/residual buckets; denominator ignores partner filters.
+		measure 'CAF partner share' = DIVIDE([CAF imports MAD], [CAF market total MAD])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: CAF concentration
+
+		/// China origin in the CAF query; fixed partner.
+		measure 'CAF China imports MAD' = CALCULATE([CAF imports MAD], REMOVEFILTERS(dim_partner), dim_partner[partner_key] = "UN:156")
+			formatString: #,##0.00
+			displayFolder: CAF concentration
+
+		/// China CAF share of the selected HS scope.
+		measure 'CAF China share' = DIVIDE([CAF China imports MAD], [CAF market total MAD])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: CAF concentration
+
+		/// Prior calendar year; missing periods remain blank.
+		measure 'CAF imports YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [CAF imports MAD] VAR prev = CALCULATE([CAF imports MAD], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: CAF imports
+
+		/// Observed partner buckets, not a count of individual countries.
+		measure 'CAF partner buckets' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, COUNTROWS(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v]))))
+			formatString: #,##0
+			displayFolder: CAF concentration
+
+		/// Exactly three largest buckets; residual can be a bucket.
+		measure 'CAF top 3 bucket share' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, DIVIDE(SUMX(TOPN(3, FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])), [@v], DESC, dim_partner[partner_key], ASC), [@v]), total))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: CAF concentration
+
+		/// Residual buckets treated as one bucket; upper bound.
+		measure 'CAF HHI upper bound' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])), POWER(DIVIDE([@v], total), 2)) * 10000)
+			formatString: 0.00
+			displayFolder: CAF concentration
+
+		/// Only identified area shares squared; lower bound.
+		measure 'CAF HHI lower bound' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner), dim_partner[partner_type] = "area"), NOT ISBLANK([@v])), POWER(DIVIDE([@v], total), 2)) * 10000)
+			formatString: 0.00
+			displayFolder: CAF concentration
+
+		/// Share outside identified area buckets.
+		measure 'CAF unresolved share' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, 1 - DIVIDE(SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner), dim_partner[partner_type] = "area"), NOT ISBLANK([@v])), [@v]), total))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: CAF concentration
+
+		/// Dense rank among all buckets; not necessarily named countries.
+		measure 'CAF China bucket rank' = VAR China = [CAF China imports MAD] VAR b = FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])) RETURN IF(HASONEVALUE(dim_year[year]) && NOT ISBLANK(China), 1 + COUNTROWS(DISTINCT(SELECTCOLUMNS(FILTER(b, [@v] > China), "v", [@v]))))
+			formatString: #,##0
+			displayFolder: CAF concentration
+
+	ref table fact_comtrade_world
+		/// Requires exactly one HS item and one flow; prevents overlapping HS aggregation.
+		measure 'UN world USD' = IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]), DIVIDE(SUM(fact_comtrade_world[trade_value_usd_milli]), 1000))
+			formatString: #,##0.00
+			displayFolder: UN trade
+
+		/// World import value; select one HS item.
+		measure 'UN world imports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+			formatString: #,##0.00
+			displayFolder: UN trade
+
+		/// World export value; select one HS item.
+		measure 'UN world exports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "X")
+			formatString: #,##0.00
+			displayFolder: UN trade
+
+		/// Prior calendar year; missing periods remain blank.
+		measure 'UN world exports YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [UN world exports USD] VAR prev = CALCULATE([UN world exports USD], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: UN trade
+
+		/// Prior calendar year; missing periods remain blank.
+		measure 'UN world imports YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [UN world imports USD] VAR prev = CALCULATE([UN world imports USD], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: UN trade
+
+	ref table fact_comtrade_bilateral
+		/// Requires one HS item and one flow. Excludes World totals.
+		measure 'UN bilateral USD' = IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]), DIVIDE(SUM(fact_comtrade_bilateral[trade_value_usd_milli]), 1000))
+			formatString: #,##0.00
+			displayFolder: UN trade
+
+		/// Partner value divided by independently published World value.
+		measure 'UN partner world share' = DIVIDE([UN bilateral USD], [UN world USD])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: UN concentration
+
+		/// Select one HS item.
+		measure 'UN partner exports USD' = CALCULATE([UN bilateral USD], REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "X")
+			formatString: #,##0.00
+			displayFolder: UN trade
+
+		/// Partner exports divided by World exports, selected HS item.
+		measure 'UN export market share' = DIVIDE([UN partner exports USD], [UN world exports USD])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: UN concentration
+
+		/// China bilateral value, one selected HS item and flow.
+		measure 'UN China trade USD' = CALCULATE([UN bilateral USD], REMOVEFILTERS(dim_partner), dim_partner[partner_key] = "UN:156")
+			formatString: #,##0.00
+			displayFolder: China EV
+
+		/// China share of selected HS item and flow.
+		measure 'UN China share' = DIVIDE([UN China trade USD], [UN world USD])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: China EV
+
+		/// Observed partner buckets, not a count of individual countries.
+		measure 'UN partner buckets' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, COUNTROWS(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v]))))
+			formatString: #,##0
+			displayFolder: UN concentration
+
+		/// Exactly three largest buckets; residual can be a bucket.
+		measure 'UN top 3 bucket share' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, DIVIDE(SUMX(TOPN(3, FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])), [@v], DESC, dim_partner[partner_key], ASC), [@v]), total))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: UN concentration
+
+		/// Residual buckets treated as one bucket; upper bound.
+		measure 'UN HHI upper bound' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])), POWER(DIVIDE([@v], total), 2)) * 10000)
+			formatString: 0.00
+			displayFolder: UN concentration
+
+		/// Only identified area shares squared; lower bound.
+		measure 'UN HHI lower bound' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner), dim_partner[partner_type] = "area"), NOT ISBLANK([@v])), POWER(DIVIDE([@v], total), 2)) * 10000)
+			formatString: 0.00
+			displayFolder: UN concentration
+
+		/// Share outside identified area buckets.
+		measure 'UN unresolved share' = VAR total = [UN world USD] RETURN IF(HASONEVALUE(dim_hs_product[product_key]) && HASONEVALUE(dim_flow[flow_key]) && HASONEVALUE(dim_year[year]) && total > 0, 1 - DIVIDE(SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [UN bilateral USD]), REMOVEFILTERS(dim_partner), dim_partner[partner_type] = "area"), NOT ISBLANK([@v])), [@v]), total))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: UN concentration
+
+		/// World imports; fixed HS code. Battery and wiring sets have non-EV uses.
+		measure 'Battery imports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:850760", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+			formatString: #,##0.00
+			displayFolder: China EV
+
+		/// Chinese origin imports; fixed HS code.
+		measure 'Battery China imports USD' = CALCULATE([UN China trade USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:850760", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+			formatString: #,##0.00
+			displayFolder: China EV
+
+		/// Fixed HS code; not evidence of local procurement contracts.
+		measure 'Battery China import share' = DIVIDE([Battery China imports USD], [Battery imports USD])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: China EV
+
+		/// World imports; fixed HS code. Battery and wiring sets have non-EV uses.
+		measure 'Wiring sets imports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:854430", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+			formatString: #,##0.00
+			displayFolder: China EV
+
+		/// Chinese origin imports; fixed HS code.
+		measure 'Wiring sets China imports USD' = CALCULATE([UN China trade USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:854430", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+			formatString: #,##0.00
+			displayFolder: China EV
+
+		/// Fixed HS code; not evidence of local procurement contracts.
+		measure 'Wiring sets China import share' = DIVIDE([Wiring sets China imports USD], [Wiring sets imports USD])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: China EV
+
+		/// World imports; fixed HS code. Battery and wiring sets have non-EV uses.
+		measure 'Electric passenger cars imports USD' = CALCULATE([UN world USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:870380", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+			formatString: #,##0.00
+			displayFolder: China EV
+
+		/// Chinese origin imports; fixed HS code.
+		measure 'Electric passenger cars China imports USD' = CALCULATE([UN China trade USD], REMOVEFILTERS(dim_hs_product), dim_hs_product[product_key] = "H6:870380", REMOVEFILTERS(dim_flow), dim_flow[flow_key] = "M")
+			formatString: #,##0.00
+			displayFolder: China EV
+
+		/// Fixed HS code; not evidence of local procurement contracts.
+		measure 'Electric passenger cars China import share' = DIVIDE([Electric passenger cars China imports USD], [Electric passenger cars imports USD])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: China EV
+
+	ref table fact_report_partner_trade
+		/// Requires one official group and flow; ignores source slicer to align published partition.
+		measure 'Report partner trade MAD million' = IF(HASONEVALUE(dim_report_product_group[report_group_key]) && HASONEVALUE(dim_flow[flow_key]), CALCULATE(SUM(fact_report_partner_trade[trade_value_million_mad]), REMOVEFILTERS(dim_source)))
+			formatString: #,##0.00
+			displayFolder: Published report
+
+		/// Independent published total, not inferred from buckets.
+		measure 'Report published total MAD million' = IF(HASONEVALUE(dim_report_product_group[report_group_key]) && HASONEVALUE(dim_flow[flow_key]), SUM(audit_report_partition_total[published_total_million_mad]))
+			formatString: #,##0.00
+			displayFolder: Published report
+
+		/// Uses rounded published total, not sum of partner buckets.
+		measure 'Report partner share' = DIVIDE([Report partner trade MAD million], [Report published total MAD million])
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Published report
+
+		/// Small differences reflect rounding; not a financial discrepancy.
+		measure 'Report partition difference MAD million' = VAR p = CALCULATE([Report partner trade MAD million], REMOVEFILTERS(dim_partner)) VAR total = [Report published total MAD million] RETURN IF(NOT ISBLANK(p) && NOT ISBLANK(total), p - total)
+			formatString: #,##0.00
+			displayFolder: Quality audit
+
+	ref table fact_industrial_milestone
+		/// Count of documented events, not operating factories.
+		measure 'Industrial milestones' = COUNTROWS(fact_industrial_milestone)
+			formatString: #,##0
+			displayFolder: Industrial milestones
+
+		/// Projects with documented milestones in selected period.
+		measure 'Industrial projects' = DISTINCTCOUNT(fact_industrial_milestone[project_key])
+			formatString: #,##0
+			displayFolder: Industrial milestones
+
+	table scenario_reallocation
+		column Percent
+			dataType: int64
+			sourceColumn: Percent
+			summarizeBy: none
+			formatString: 0
+
+		partition scenario_reallocation = m
+			mode: import
+			source = Table.FromColumns({List.Numbers(0, 101, 1)}, type table [Percent = Int64.Type])
+
+		/// Single-selection slicer; defaults to 20 percent if none or multiple.
+		measure 'Scenario reallocation rate' = DIVIDE(SELECTEDVALUE(scenario_reallocation[Percent], 20), 100)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Scenario
+
+		/// Fixed HS8708 CAF China baseline, one selected year.
+		measure 'Scenario baseline China exposure MAD' = IF(HASONEVALUE(dim_year[year]), CALCULATE([CAF China imports MAD], REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = "8708"))
+			formatString: #,##0.00
+			displayFolder: Scenario
+
+		/// Hypothetical trade value shifted away from China; not savings or feasibility.
+		measure 'Scenario reallocated exposure MAD' = VAR b = [Scenario baseline China exposure MAD] RETURN IF(NOT ISBLANK(b), b * [Scenario reallocation rate])
+			formatString: #,##0.00
+			displayFolder: Scenario
+
+		/// Hypothetical remaining exposure.
+		measure 'Scenario remaining China exposure MAD' = VAR b = [Scenario baseline China exposure MAD] RETURN IF(NOT ISBLANK(b), b - [Scenario reallocated exposure MAD])
+			formatString: #,##0.00
+			displayFolder: Scenario
+
+		/// Assumes unchanged total import value and all shifted value allocated elsewhere.
+		measure 'Scenario China share after' = DIVIDE([Scenario remaining China exposure MAD], CALCULATE([CAF market total MAD], REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = "8708"))
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Scenario
+

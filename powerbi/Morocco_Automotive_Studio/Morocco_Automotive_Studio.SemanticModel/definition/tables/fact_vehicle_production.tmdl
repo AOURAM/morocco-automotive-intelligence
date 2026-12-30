@@ -1,0 +1,75 @@
+table fact_vehicle_production
+	lineageTag: ed967e05-0a25-4784-b16a-90ebea686ada
+
+	measure 'WS Production' = VAR y = SELECTEDVALUE(dim_year[year], 2025) RETURN CALCULATE([Vehicles produced], REMOVEFILTERS(dim_year), dim_year[year] = y)
+		formatString: #,##0
+		displayFolder: Workspace visuals
+
+	measure 'WS Production growth' = VAR y = SELECTEDVALUE(dim_year[year], 2025) RETURN CALCULATE([Vehicle production YoY], REMOVEFILTERS(dim_year), dim_year[year] = y)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Workspace visuals
+
+
+	/// OICA total Morocco vehicle production; missing years stay blank.
+	measure 'Vehicles produced' = CALCULATE(SUM(fact_vehicle_production[vehicles_produced]), REMOVEFILTERS(dim_partner), fact_vehicle_production[country_key] = "UN:504", fact_vehicle_production[scope] = "All vehicles")
+		formatString: #,##0
+		displayFolder: Industry
+		lineageTag: 4a01b547-6644-4ee1-ada0-015ed943b96b
+
+	/// Prior calendar year; missing periods remain blank.
+	measure 'Vehicle production YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [Vehicles produced] VAR prev = CALCULATE([Vehicles produced], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Industry
+		lineageTag: 2018e9f7-0739-4306-82bb-28d62ab197bc
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ae1b1ed-6ec2-4923-aeb3-424b4193b463
+		summarizeBy: none
+		sourceColumn: year
+
+	column country_key
+		dataType: string
+		lineageTag: 43d6ee2d-ff52-471b-9247-d7fccaaa7425
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column vehicles_produced
+		dataType: int64
+		formatString: 0
+		lineageTag: b000bd1e-b3e0-4bee-a65a-d443421d914e
+		summarizeBy: none
+		sourceColumn: vehicles_produced
+
+	column scope
+		dataType: string
+		lineageTag: 84f624c5-353e-4d5e-b93f-00609f8c1288
+		summarizeBy: none
+		sourceColumn: scope
+
+	column source_key
+		dataType: string
+		lineageTag: 160c0e2e-8e5a-46ca-8d54-31045afc22c4
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column source_row
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b5eb723-7942-4ea9-a97e-1481abd9091f
+		summarizeBy: none
+		sourceColumn: source_row
+
+	partition fact_vehicle_production = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_vehicle_production.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"country_key", type text}, {"vehicles_produced", Int64.Type}, {"scope", type text}, {"source_key", type text}, {"source_row", Int64.Type}}, "en-US")
+				in
+					Typed
+

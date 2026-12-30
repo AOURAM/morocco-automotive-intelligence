@@ -1,0 +1,32 @@
+table dim_report_product_group
+	lineageTag: 331deb3a-5c2c-4ba4-a645-545c19aef047
+
+	column report_group_key
+		dataType: string
+		lineageTag: 30c9890a-feb3-4789-ba08-5b6c7ff10141
+		summarizeBy: none
+		sourceColumn: report_group_key
+
+	column group_name
+		dataType: string
+		lineageTag: 3998162e-daa8-4a10-b34e-245a2ca68096
+		summarizeBy: none
+		sourceColumn: group_name
+
+	column scope_note
+		dataType: string
+		lineageTag: 8df8ff2f-f5bc-4d03-909a-5416cd1dc850
+		summarizeBy: none
+		sourceColumn: scope_note
+
+	partition dim_report_product_group = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_report_product_group.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"report_group_key", type text}, {"group_name", type text}, {"scope_note", type text}}, "en-US")
+				in
+					Typed
+

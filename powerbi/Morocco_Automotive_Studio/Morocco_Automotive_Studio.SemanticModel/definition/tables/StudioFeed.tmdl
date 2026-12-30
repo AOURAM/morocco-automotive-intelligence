@@ -1,0 +1,10 @@
+table StudioFeed
+	column Payload
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Payload]
+
+	partition StudioFeed = calculated
+		mode: import
+		source = UNION(SELECTCOLUMNS(fact_sector_export, "Payload", "S" & "|" & FORMAT(fact_sector_export[year], "0", "en-US") & "|" & fact_sector_export[sector_key] & "|" & FORMAT(fact_sector_export[export_value_million_mad], "0", "en-US") & "|" & fact_sector_export[source_row]), SELECTCOLUMNS(fact_vehicle_production, "Payload", "P" & "|" & FORMAT(fact_vehicle_production[year], "0", "en-US") & "|" & "" & "|" & FORMAT(fact_vehicle_production[vehicles_produced], "0", "en-US") & "|" & fact_vehicle_production[source_row]), SELECTCOLUMNS(fact_comtrade_world, "Payload", "W" & "|" & fact_comtrade_world[flow_key] & FORMAT(fact_comtrade_world[year], "0", "en-US") & MID(fact_comtrade_world[product_key],4,10) & "|" & "" & "|" & FORMAT(fact_comtrade_world[trade_value_usd_milli], "0", "en-US") & "|" & fact_comtrade_world[source_row]), SELECTCOLUMNS(fact_comtrade_bilateral, "Payload", "T" & "|" & fact_comtrade_bilateral[flow_key] & FORMAT(fact_comtrade_bilateral[year], "0", "en-US") & MID(fact_comtrade_bilateral[product_key],4,10) & "|" & LOOKUPVALUE(dim_partner[partner_name],dim_partner[partner_key],fact_comtrade_bilateral[partner_key]) & "|" & FORMAT(fact_comtrade_bilateral[trade_value_usd_milli], "0", "en-US") & "|" & fact_comtrade_bilateral[source_row]), SELECTCOLUMNS(fact_morocco_caf_import, "Payload", "T" & "|" & fact_morocco_caf_import[flow_key] & FORMAT(fact_morocco_caf_import[year], "0", "en-US") & MID(fact_morocco_caf_import[product_key],10,4) & "|" & LOOKUPVALUE(dim_partner[partner_name],dim_partner[partner_key],fact_morocco_caf_import[partner_key]) & "|" & FORMAT(fact_morocco_caf_import[trade_value_mad_milli], "0", "en-US") & "|" & fact_morocco_caf_import[source_row]))

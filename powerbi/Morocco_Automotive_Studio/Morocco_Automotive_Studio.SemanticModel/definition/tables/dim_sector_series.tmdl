@@ -1,0 +1,32 @@
+table dim_sector_series
+	lineageTag: b004e992-a182-4324-a8bc-a4546285adbf
+
+	column sector_key
+		dataType: string
+		lineageTag: 3b667b98-3d61-4ebd-b309-c93133c1b0eb
+		summarizeBy: none
+		sourceColumn: sector_key
+
+	column sector_name
+		dataType: string
+		lineageTag: ea6ed378-35b2-46b5-b31e-667cd3aba27d
+		summarizeBy: none
+		sourceColumn: sector_name
+
+	column series_role
+		dataType: string
+		lineageTag: 39fcb295-50d8-424b-908e-de40aecc1f07
+		summarizeBy: none
+		sourceColumn: series_role
+
+	partition dim_sector_series = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_sector_series.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"sector_key", type text}, {"sector_name", type text}, {"series_role", type text}}, "en-US")
+				in
+					Typed
+

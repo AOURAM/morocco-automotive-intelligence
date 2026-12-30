@@ -1,0 +1,95 @@
+table allocation_pool
+
+	measure 'Current imports' = VAR partnerIDValue = SELECTEDVALUE(allocation_pool[PartnerID]) RETURN CALCULATE([V5 Scenario partner baseline], REMOVEFILTERS(dim_partner), dim_partner[partner_key]=partnerIDValue)
+		formatString: #,0.0
+
+	measure 'Pool total' = SUMX(ALL(allocation_pool), [Current imports])
+		formatString: #,0.0
+
+	measure 'Growth ceiling' = DIVIDE(SELECTEDVALUE(origin_limit[LimitPct],10),100)
+		formatString: 0.0%
+
+	measure 'Planned transfer' = MIN([WS Scenario reallocated million],[Growth ceiling]*[Pool total])
+		formatString: #,0.0
+
+	measure 'Unfilled target' = MAX(0,[WS Scenario reallocated million]-[Planned transfer])
+		formatString: #,0.0
+
+	measure 'Planned China share' = DIVIDE([WS Scenario baseline million]-[Planned transfer],[Scenario market million])
+		formatString: 0.0%
+
+	measure 'Plan rate' = DIVIDE([Planned transfer],[WS Scenario baseline million])
+		formatString: 0.0%
+
+	measure 'Proportional plan' = SELECTEDVALUE(ws_strategy[Strategy],"Lowest concentration")="Lowest peak growth"
+
+	measure 'Base PL' = CALCULATE([Current imports], REMOVEFILTERS(allocation_pool), allocation_pool[Country]="Poland")
+		formatString: #,0.0
+
+	measure 'Base PT' = CALCULATE([Current imports], REMOVEFILTERS(allocation_pool), allocation_pool[Country]="Portugal")
+		formatString: #,0.0
+
+	measure 'Base FR' = CALCULATE([Current imports], REMOVEFILTERS(allocation_pool), allocation_pool[Country]="France")
+		formatString: #,0.0
+
+	measure 'Base RO' = CALCULATE([Current imports], REMOVEFILTERS(allocation_pool), allocation_pool[Country]="Romania")
+		formatString: #,0.0
+
+	measure 'Base ES' = CALCULATE([Current imports], REMOVEFILTERS(allocation_pool), allocation_pool[Country]="Spain")
+		formatString: #,0.0
+
+	measure 'Proposed addition' = VAR transferValue=[Planned transfer] VAR capRate=[Growth ceiling] VAR polValue=[Base PL] VAR portValue=[Base PT] VAR frValue=[Base FR] VAR roValue=[Base RO] VAR esValue=[Base ES] VAR addPL=MIN(transferValue,polValue*capRate) VAR addPT=MIN(MAX(0,transferValue-addPL),portValue*capRate) VAR pairValue=MIN(MAX(0,transferValue-addPL-addPT),(frValue+roValue)*capRate) VAR addFR=MIN(MIN(pairValue,frValue*capRate),MAX(MAX(0,pairValue-roValue*capRate),(pairValue+roValue-frValue)/2)) VAR addRO=pairValue-addFR VAR addES=MIN(esValue*capRate,MAX(0,transferValue-addPL-addPT-pairValue)) RETURN IF([Proportional plan],transferValue*DIVIDE([Current imports],[Pool total]),SWITCH(SELECTEDVALUE(allocation_pool[Country]),"Poland",addPL,"Portugal",addPT,"France",addFR,"Romania",addRO,"Spain",addES,0))
+		formatString: #,0.0
+
+	measure 'Resulting imports' = [Current imports]+[Proposed addition]
+		formatString: #,0.0
+
+	measure 'Required uplift' = DIVIDE([Proposed addition],[Current imports])
+		formatString: 0.0%
+
+	measure 'Peak increase' = MAXX(ALL(allocation_pool),[Required uplift])
+		formatString: 0.0%
+
+	measure 'Concentration difference' = VAR baselineChina=[WS Scenario baseline million] VAR remainingChina=baselineChina-[Planned transfer] VAR amountDelta=SUMX(ALL(allocation_pool),[Resulting imports]^2-[Current imports]^2) RETURN DIVIDE(10000*(amountDelta+remainingChina^2-baselineChina^2),[Scenario market million]^2)
+		formatString: +0.0;-0.0;0.0
+
+	measure 'Decision line' = SWITCH(TRUE(),[Planned transfer]=0,"Hold current sourcing",[Unfilled target]>0.00001,"Scale back to " & FORMAT([Plan rate],"0.0%") & " of China imports",[Concentration difference]>0.0001,"Target fits, but concentration rises","Target fits without raising concentration")
+
+	measure 'Diversification limit' = VAR stepsToTest=GENERATESERIES(0,100,5) RETURN MAXX(FILTER(stepsToTest, VAR pctTest=[Value] VAR changeValue=CALCULATE([Concentration difference], REMOVEFILTERS(ws_strategy),ws_strategy[Strategy]="Lowest concentration",REMOVEFILTERS(scenario_reallocation),scenario_reallocation[Percent]=pctTest) RETURN [WS Scenario baseline million]*pctTest/100<=[Pool total]*[Growth ceiling]+0.000001 && changeValue<=0.00000001),[Value])
+
+	measure 'Decision reason' = "Max shift without higher HHI   /   " & FORMAT([Diversification limit],"0") & "%  ·  Lowest concentration"
+
+	measure 'Capacity check' = VAR gapNote=IF([Unfilled target]>0.00001,FORMAT([Unfilled target],"#,0.0") & "m MAD shortfall. ","") VAR candidate=TOPN(1,ALL(allocation_pool),[Proposed addition],DESC,allocation_pool[Country],ASC) VAR amountValue=MAXX(candidate,[Proposed addition]) VAR candidateName=CONCATENATEX(candidate,allocation_pool[Country],", ") RETURN IF([Planned transfer]=0,"Baseline preserved. No additional orders are required.",gapNote & "Check " & candidateName & "   ·   " & FORMAT(amountValue,"#,0.0") & "m MAD in additional parts   ·   Verify fit, quotes and lead times.")
+
+	measure 'Strategy comparison' = "China share   " & FORMAT([WS Scenario share before],"0.0%") & "  →  " & FORMAT([Planned China share],"0.0%")
+
+	measure 'China observed' = IF(ISBLANK([WS CAF China share]),"No record",FORMAT([WS CAF China share],"0.0%"))
+
+	measure 'Export leader value' = IF([V5 UN export rank]<=5 && NOT ISBLANK([V5 UN export top amount]),[V5 UN export top amount])
+		formatString: #,0.0
+
+	measure 'Export average' = IF(NOT ISBLANK([Export leader value]),AVERAGEX({2022,2023,2024},VAR chosenYear=[Value] RETURN CALCULATE([WS UN destination million], REMOVEFILTERS(dim_year),dim_year[year]=chosenYear)))
+		formatString: #,0.0
+
+	measure 'Export deviation' = IF(NOT ISBLANK([Export leader value]),DIVIDE([Export leader value]-[Export average],[Export average]))
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'Sourcing caption' = VAR h=SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN h & "   /   " & SWITCH(h,"8701","Tractors","8702","Buses","8703","Passenger cars","8704","Goods vehicles","8705","Special vehicles","8706","Chassis with engines","8707","Vehicle bodies","8708","Vehicle parts","8709","Works trucks","8710","Armoured vehicles","8711","Motorcycles","8712","Bicycles","8713","Mobility carriages","8714","Cycle parts","8715","Baby carriages","8716","Trailers and carts")
+
+	measure 'Export caption' = SWITCH(SELECTEDVALUE(dim_hs_product[hs_code],"8703"),"8703","Passenger cars","8708","Vehicle parts","850760","Lithium-ion batteries","854430","Wiring sets","870380","Electric cars") & "   /   Leading markets"
+
+	column Country
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Country]
+
+	column PartnerID
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [PartnerID]
+
+	partition allocation_pool = calculated
+		mode: import
+		source = DATATABLE("Country", STRING, "PartnerID", STRING, {{"France","UN:251"},{"Poland","UN:616"},{"Portugal","UN:620"},{"Romania","UN:642"},{"Spain","UN:724"}})

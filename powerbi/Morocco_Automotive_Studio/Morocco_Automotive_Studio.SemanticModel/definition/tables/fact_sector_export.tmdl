@@ -1,0 +1,138 @@
+table fact_sector_export
+	lineageTag: de67a6fe-dbcd-4169-a083-d22d103c518e
+
+	measure 'WS Auto exports billion MAD' = VAR y = SELECTEDVALUE(dim_year[year], 2025) RETURN DIVIDE(CALCULATE([Automotive exports MAD million], REMOVEFILTERS(dim_year), dim_year[year] = y), 1000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS Share of national exports' = VAR y = SELECTEDVALUE(dim_year[year], 2025) RETURN CALCULATE([Automotive share of national exports], REMOVEFILTERS(dim_year), dim_year[year] = y)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS Export growth' = VAR y = SELECTEDVALUE(dim_year[year], 2025) RETURN CALCULATE([Automotive exports YoY], REMOVEFILTERS(dim_year), dim_year[year] = y)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS National exports billion MAD' = VAR y = SELECTEDVALUE(dim_year[year], 2025) RETURN DIVIDE(CALCULATE([National exports MAD million], REMOVEFILTERS(dim_year), dim_year[year] = y), 1000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS Overview year' = SELECTEDVALUE(dim_year[year], 2025)
+		formatString: 0
+		displayFolder: Workspace visuals
+
+	measure 'WS Subsector value MAD million' = VAR y = SELECTEDVALUE(dim_year[year], 2025) RETURN CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_year), dim_year[year] = y)
+		formatString: #,##0
+		displayFolder: Workspace visuals
+
+	measure 'WS Subsector share' = VAR y=SELECTEDVALUE(dim_year[year],2025) RETURN DIVIDE([WS Subsector value MAD million],CALCULATE([Automotive exports MAD million],REMOVEFILTERS(dim_year),dim_year[year]=y))
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+
+
+	/// Official sector series; million MAD. Fixed series, not additive across sectors.
+	measure 'Automotive exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "automotive_sector")
+		formatString: #,##0.00
+		displayFolder: Industry
+		lineageTag: e3d17e71-02ea-4924-a34a-b32a668eaf91
+
+	/// Official sector series; million MAD. Fixed series, not additive across sectors.
+	measure 'National exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "all_exports")
+		formatString: #,##0.00
+		displayFolder: Industry
+		lineageTag: 8049b756-6941-4499-8dc6-76cd4ce2eb9c
+
+	/// Official sector series; million MAD. Fixed series, not additive across sectors.
+	measure 'Construction exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "construction")
+		formatString: #,##0.00
+		displayFolder: Industry
+		lineageTag: 15f5ff0d-035a-4046-b9c4-a752a3d551ea
+
+	/// Official sector series; million MAD. Fixed series, not additive across sectors.
+	measure 'Wiring exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "wiring")
+		formatString: #,##0.00
+		displayFolder: Industry
+		lineageTag: a2a4da70-2baf-474f-90f4-f93bc71a5a45
+
+	/// Official sector series; million MAD. Fixed series, not additive across sectors.
+	measure 'Powertrain exports MAD million' = CALCULATE(SUM(fact_sector_export[export_value_million_mad]), REMOVEFILTERS(dim_sector_series), dim_sector_series[sector_key] = "powertrain")
+		formatString: #,##0.00
+		displayFolder: Industry
+		lineageTag: 5ca8e956-c5a4-4d06-af5a-63f9f127eff6
+
+	/// Official automotive sector divided by national exports.
+	measure 'Automotive share of national exports' = DIVIDE([Automotive exports MAD million], [National exports MAD million])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Industry
+		lineageTag: cd4dfc8b-afb4-4d57-8e6d-0cc9e0dd9705
+
+	/// Prior calendar year; missing periods remain blank.
+	measure 'Automotive exports YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [Automotive exports MAD million] VAR prev = CALCULATE([Automotive exports MAD million], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Industry
+		lineageTag: aac581ba-bf2d-4d05-9bee-1e127a077b68
+
+	measure 'Subsector change' = VAR yr=[WS Overview year] VAR previousValue=CALCULATE(SUM(fact_sector_export[export_value_million_mad]),REMOVEFILTERS(dim_year),dim_year[year]=yr-1) RETURN DIVIDE([WS Subsector value MAD million]-previousValue,previousValue)
+		formatString: +0.0%;-0.0%;0.0%
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b8e35df6-ddef-4acc-8f89-1efbaf62d25e
+		summarizeBy: none
+		sourceColumn: year
+
+	column sector_key
+		dataType: string
+		lineageTag: 556dd71c-b572-4ab0-a049-d333963620d3
+		summarizeBy: none
+		sourceColumn: sector_key
+
+	column export_value_million_mad
+		dataType: int64
+		formatString: 0
+		lineageTag: 20dc5730-d550-4714-b968-0af4284de9c0
+		summarizeBy: none
+		sourceColumn: export_value_million_mad
+
+	column source_key
+		dataType: string
+		lineageTag: 1ec7ab17-0b5f-4f4f-8055-cafe4cbae1b5
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column source_table
+		dataType: string
+		isHidden
+		lineageTag: fce4a87e-988a-400a-9b5f-6c8c6d925966
+		summarizeBy: none
+		sourceColumn: source_table
+
+	column printed_page
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2a72a41-ea30-4199-8101-26af04bb18f5
+		summarizeBy: none
+		sourceColumn: printed_page
+
+	column source_row
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 62aed980-dcca-4a86-b9e1-24a0c458e8e2
+		summarizeBy: none
+		sourceColumn: source_row
+
+	partition fact_sector_export = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_sector_export.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"sector_key", type text}, {"export_value_million_mad", Int64.Type}, {"source_key", type text}, {"source_table", type text}, {"printed_page", Int64.Type}, {"source_row", Int64.Type}}, "en-US")
+				in
+					Typed
+

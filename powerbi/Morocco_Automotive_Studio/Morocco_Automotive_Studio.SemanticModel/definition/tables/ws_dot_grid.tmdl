@@ -1,0 +1,61 @@
+table ws_dot_grid
+
+	/// Display-only geometry; one point represents one rounded percentage point.
+	measure 'Dot X' = MAX(ws_dot_grid[plot_x])
+		formatString: 0.00
+	measure 'Dot Y' = MAX(ws_dot_grid[plot_y])
+		formatString: 0.00
+
+	measure 'Overview dot color' = VAR p = [WS Share of national exports] VAR idx = SELECTEDVALUE(ws_dot_grid[dot_index]) RETURN IF(NOT ISBLANK(p) && NOT ISBLANK(idx) && idx <= ROUND(MAX(0, MIN(1, p))*100, 0), "#B23C2C", "#79A889")
+		displayFolder: Dot field colors
+
+	measure 'Sourcing dot color' = VAR p = [WS CAF China share] VAR idx = SELECTEDVALUE(ws_dot_grid[dot_index]) RETURN IF(NOT ISBLANK(p) && NOT ISBLANK(idx) && idx <= ROUND(MAX(0, MIN(1, p))*100, 0), "#2C7054", "#DDE5DC")
+		displayFolder: Dot field colors
+
+	measure 'EV dot color' = VAR p = [WS UN China import share] VAR idx = SELECTEDVALUE(ws_dot_grid[dot_index]) RETURN IF(NOT ISBLANK(p) && NOT ISBLANK(idx) && idx <= ROUND(MAX(0, MIN(1, p))*100, 0), "#2C7054", "#DDE5DC")
+		displayFolder: Dot field colors
+
+	measure 'Export dot color' = VAR p = [WS UN export top 3] VAR idx = SELECTEDVALUE(ws_dot_grid[dot_index]) RETURN IF(NOT ISBLANK(p) && NOT ISBLANK(idx) && idx <= ROUND(MAX(0, MIN(1, p))*100, 0), "#B23C2C", "#DDE5DC")
+		displayFolder: Dot field colors
+
+	measure 'Simulation dot color' = VAR p = [WS Scenario share after] VAR idx = SELECTEDVALUE(ws_dot_grid[dot_index]) RETURN IF(NOT ISBLANK(p) && NOT ISBLANK(idx) && idx <= ROUND(MAX(0, MIN(1, p))*100, 0), "#2C7054", "#DDE5DC")
+		displayFolder: Dot field colors
+
+	measure 'Mix group' = VAR j=SELECTEDVALUE(ws_dot_grid[dot_index]) VAR totalValue=[Automotive exports MAD million] VAR firstPart=[Construction exports MAD million] VAR secondPart=firstPart+[Wiring exports MAD million] VAR thirdPart=secondPart+[Powertrain exports MAD million] RETURN SWITCH(TRUE(),j<=ROUND(100*DIVIDE(firstPart,totalValue),0),1,j<=ROUND(100*DIVIDE(secondPart,totalValue),0),2,j<=ROUND(100*DIVIDE(thirdPart,totalValue),0),3,4)
+		formatString: 0
+
+	measure 'Mix index' = VAR totalValue=[Automotive exports MAD million] VAR firstPart=[Construction exports MAD million] VAR secondPart=firstPart+[Wiring exports MAD million] VAR thirdPart=secondPart+[Powertrain exports MAD million] VAR prevAmount=SWITCH([Mix group],1,0,2,firstPart,3,secondPart,4,thirdPart) RETURN SELECTEDVALUE(ws_dot_grid[dot_index])-ROUND(100*DIVIDE(prevAmount,totalValue),0)-1
+		formatString: 0
+
+	measure 'Mix X' = ([Mix group]-1)*13+2+MOD([Mix index],10)+0.5*MOD(INT([Mix index]/10),2)
+		formatString: 0.0
+
+	measure 'Mix Y' = 1+INT([Mix index]/10)
+		formatString: 0
+
+	measure 'Mix color' = SWITCH([Mix group],1,"#B23C2C",2,"#287055",3,"#A37539","#79A889")
+
+	measure 'Mix value' = SWITCH([Mix group],1,[Construction exports MAD million],2,[Wiring exports MAD million],3,[Powertrain exports MAD million],[Automotive exports MAD million]-[Construction exports MAD million]-[Wiring exports MAD million]-[Powertrain exports MAD million])
+		formatString: #,0
+
+	column dot_index
+		dataType: int64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [dot_index]
+
+	column plot_x
+		dataType: double
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [plot_x]
+
+	column plot_y
+		dataType: double
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [plot_y]
+
+	partition ws_dot_grid = calculated
+		mode: import
+		source = DATATABLE("dot_index", INTEGER, "plot_x", DOUBLE, "plot_y", DOUBLE, {{15, 9.08358, 86.86302}, {76, 14.02603, 118.02364}, {59, 14.02734, 138.70823}, {91, 19.11426, 99.21081}, {57, 20.22537, 69.98112}, {90, 28.08132, 125.47212}, {65, 28.58667, 83.56796}, {40, 29.00015, 144.19724}, {18, 32.22794, 41.74132}, {41, 32.34804, 108.43133}, {8, 34.55636, 57.46761}, {74, 35.32069, 163.12062}, {47, 41.30559, 94.56022}, {87, 41.45994, 72.25677}, {83, 44.25510, 128.60736}, {93, 44.95144, 145.48386}, {24, 49.26747, 113.37293}, {81, 50.41721, 34.00438}, {6, 50.77275, 50.04699}, {69, 51.20174, 162.37872}, {39, 54.29680, 85.41943}, {34, 54.39394, 18.58003}, {37, 56.52741, 66.33238}, {22, 60.29259, 101.64203}, {36, 61.56222, 141.55011}, {32, 62.66640, 177.79349}, {61, 63.01011, 125.73660}, {99, 66.54810, 157.07973}, {80, 67.40482, 48.20300}, {4, 68.83262, 31.66831}, {55, 70.93966, 83.15894}, {70, 72.44113, 66.97526}, {13, 72.93427, 111.17234}, {86, 74.82871, 16.92003}, {75, 77.01062, 170.86511}, {62, 78.74110, 190.37109}, {20, 79.19474, 129.59334}, {44, 80.15552, 96.48979}, {89, 80.76705, 145.95616}, {66, 82.83501, 52.27696}, {35, 85.96711, 34.65130}, {92, 88.00866, 76.91141}, {60, 89.17908, 159.48136}, {19, 91.42066, 107.85938}, {43, 92.03469, 181.60992}, {28, 93.71229, 123.38995}, {9, 93.80198, 20.47510}, {73, 95.19350, 62.90859}, {67, 98.06223, 141.90609}, {52, 100.27999, 42.60621}, {42, 101.31321, 85.03670}, {7, 102.53231, 169.44035}, {46, 105.08300, 9.26942}, {3, 106.71751, 100.00000}, {98, 109.17313, 153.37582}, {29, 109.64175, 130.73942}, {48, 109.95412, 28.65373}, {97, 110.10777, 55.06996}, {14, 110.55967, 188.23473}, {26, 110.81371, 114.10457}, {63, 113.04747, 72.11831}, {10, 118.79842, 88.04198}, {27, 119.38071, 175.00675}, {96, 122.02949, 40.57924}, {85, 122.64296, 18.93261}, {50, 123.37874, 140.79901}, {23, 124.16127, 159.35156}, {94, 126.01640, 109.50115}, {56, 128.83672, 55.15227}, {30, 128.96351, 71.17744}, {84, 129.50718, 124.86868}, {54, 134.09109, 92.50517}, {79, 136.10107, 32.11710}, {1, 137.43512, 12.94550}, {45, 138.30570, 175.54832}, {12, 139.08718, 143.08791}, {31, 141.20757, 159.84614}, {33, 143.65630, 105.87389}, {21, 144.39484, 79.48846}, {78, 144.61612, 47.58315}, {72, 145.67419, 124.00507}, {5, 147.55984, 63.90378}, {25, 151.51840, 28.21923}, {71, 155.03748, 139.09605}, {58, 155.60935, 95.39288}, {64, 157.85315, 170.71872}, {11, 158.70046, 154.83731}, {38, 159.72993, 116.36950}, {16, 160.58930, 45.57288}, {95, 162.56801, 80.70961}, {51, 164.29119, 63.57518}, {17, 169.69017, 129.56613}, {82, 170.68107, 103.61397}, {100, 175.12610, 144.52185}, {49, 176.31771, 47.99777}, {77, 177.55450, 87.06072}, {2, 179.59059, 68.05139}, {68, 181.67579, 115.27056}, {88, 189.08492, 129.38117}, {53, 189.82943, 97.16287}})

@@ -1,0 +1,115 @@
+table fact_report_partner_trade
+	lineageTag: 67a9c1a0-d092-42fc-8c15-79618ddad7bc
+
+	measure 'WS Official 2025 passenger exports MAD million' = CALCULATE([Report partner trade MAD million],REMOVEFILTERS(dim_year),dim_year[year]=2025,REMOVEFILTERS(dim_flow),dim_flow[flow_key]="X",REMOVEFILTERS(dim_report_product_group),dim_report_product_group[report_group_key]="passenger_cars")
+		formatString: #,##0
+		displayFolder: Workspace visuals
+
+	measure 'WS Official 2025 passenger share' = CALCULATE([Report partner share],REMOVEFILTERS(dim_year),dim_year[year]=2025,REMOVEFILTERS(dim_flow),dim_flow[flow_key]="X",REMOVEFILTERS(dim_report_product_group),dim_report_product_group[report_group_key]="passenger_cars")
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+
+	/// Requires one official group and flow; ignores source slicer to align published partition.
+	measure 'Report partner trade MAD million' = IF(HASONEVALUE(dim_report_product_group[report_group_key]) && HASONEVALUE(dim_flow[flow_key]), CALCULATE(SUM(fact_report_partner_trade[trade_value_million_mad]), REMOVEFILTERS(dim_source)))
+		formatString: #,##0.00
+		displayFolder: Published report
+		lineageTag: ff5cb06b-116c-4bc2-ac97-86c49fe32b64
+
+	/// Independent published total, not inferred from buckets.
+	measure 'Report published total MAD million' = IF(HASONEVALUE(dim_report_product_group[report_group_key]) && HASONEVALUE(dim_flow[flow_key]), SUM(audit_report_partition_total[published_total_million_mad]))
+		formatString: #,##0.00
+		displayFolder: Published report
+		lineageTag: 93495c54-2cc9-4fe5-863f-54fc3bcf0a39
+
+	/// Uses rounded published total, not sum of partner buckets.
+	measure 'Report partner share' = DIVIDE([Report partner trade MAD million], [Report published total MAD million])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Published report
+		lineageTag: 36466bf7-55b9-449c-bdc5-bd664b5c6f9d
+
+	/// Small differences reflect rounding; not a financial discrepancy.
+	measure 'Report partition difference MAD million' = VAR p = CALCULATE([Report partner trade MAD million], REMOVEFILTERS(dim_partner)) VAR total = [Report published total MAD million] RETURN IF(NOT ISBLANK(p) && NOT ISBLANK(total), p - total)
+		formatString: #,##0.00
+		displayFolder: Quality audit
+		lineageTag: ae571d6f-aded-4ca5-9c16-f12f7cf4904f
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dd1ae08-44bb-4dd3-b8df-604ea0377f98
+		summarizeBy: none
+		sourceColumn: year
+
+	column report_group_key
+		dataType: string
+		lineageTag: 24140230-96e9-43fa-8131-a337ce61dd55
+		summarizeBy: none
+		sourceColumn: report_group_key
+
+	column partner_key
+		dataType: string
+		lineageTag: 83cbbdbf-b373-4e13-ad66-080ba195bb32
+		summarizeBy: none
+		sourceColumn: partner_key
+
+	column flow_key
+		dataType: string
+		lineageTag: 3607c5d0-d370-495e-b212-c8d77c5ce679
+		summarizeBy: none
+		sourceColumn: flow_key
+
+	column trade_value_million_mad
+		dataType: int64
+		formatString: 0
+		lineageTag: 985d194e-bc1a-46c1-bf3e-e2e3eba7e5c7
+		summarizeBy: none
+		sourceColumn: trade_value_million_mad
+
+	column partner_is_residual
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b8a71b0-7224-460a-842c-9568f0972b96
+		summarizeBy: none
+		sourceColumn: partner_is_residual
+
+	column source_key
+		dataType: string
+		lineageTag: 29a31143-765b-4ef1-b014-d20141861ba9
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column source_table
+		dataType: string
+		isHidden
+		lineageTag: 27dca7a8-5426-4fb0-a058-9d6a7b832326
+		summarizeBy: none
+		sourceColumn: source_table
+
+	column printed_page
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a86c5b15-be5f-46b8-a91e-c10cdfcff421
+		summarizeBy: none
+		sourceColumn: printed_page
+
+	column source_row
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f414c640-b02e-4293-8735-14c26250c862
+		summarizeBy: none
+		sourceColumn: source_row
+
+	partition fact_report_partner_trade = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_report_partner_trade.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"report_group_key", type text}, {"partner_key", type text}, {"flow_key", type text}, {"trade_value_million_mad", Int64.Type}, {"partner_is_residual", Int64.Type}, {"source_key", type text}, {"source_table", type text}, {"printed_page", Int64.Type}, {"source_row", Int64.Type}}, "en-US")
+				in
+					Typed
+

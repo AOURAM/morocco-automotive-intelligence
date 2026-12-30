@@ -1,0 +1,10 @@
+table origin_limit
+	column LimitPct
+		dataType: int64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [LimitPct]
+
+	partition origin_limit = calculated
+		mode: import
+		source = DATATABLE("LimitPct", INTEGER, {{5},{10},{15},{20}})

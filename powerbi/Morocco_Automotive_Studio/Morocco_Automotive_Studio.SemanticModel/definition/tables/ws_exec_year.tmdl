@@ -1,0 +1,14 @@
+table ws_exec_year
+	measure 'V5 Exports through year' = VAR y = SELECTEDVALUE(ws_exec_year[Year]) VAR cut = SELECTEDVALUE(dim_year[year],2025) RETURN IF(y <= cut, CALCULATE([Automotive exports MAD million], REMOVEFILTERS(dim_year), dim_year[year]=y))
+		formatString: #,0
+	measure 'V5 Production through year' = VAR y = SELECTEDVALUE(ws_exec_year[Year]) VAR cut = SELECTEDVALUE(dim_year[year],2025) RETURN IF(y <= cut && y IN {2019,2021,2022,2023,2024,2025}, CALCULATE([Vehicles produced], REMOVEFILTERS(dim_year), dim_year[year]=y))
+		formatString: #,0
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+	partition ws_exec_year = calculated
+		mode: import
+		source = DATATABLE("Year", INTEGER, {{2014},{2015},{2016},{2017},{2018},{2019},{2020},{2021},{2022},{2023},{2024},{2025}})

@@ -1,0 +1,257 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 101.73655307346809,
+            "y": 71.574619666251465
+          },
+          "nodeIndex": "audit_report_partition_total",
+          "nodeLineageTag": "14529249-1a86-44a5-a7bb-85b1b25a4968",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 378.929163450464
+          },
+          "nodeIndex": "dim_flow",
+          "nodeLineageTag": "889ada39-c84a-4d18-89da-f1a3167d24aa",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 53.455728820836271,
+            "y": 919.31511669704446
+          },
+          "nodeIndex": "dim_hs_product",
+          "nodeLineageTag": "98ec671f-8d28-4de6-b2ae-315d780ff0a9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 465.38911488586677,
+            "y": 306.14091631602
+          },
+          "nodeIndex": "dim_partner",
+          "nodeLineageTag": "38917383-0581-4294-bd35-08cfec48e76c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1708.3549552282091,
+            "y": 554.37622792265859
+          },
+          "nodeIndex": "dim_project",
+          "nodeLineageTag": "7f284e2f-95b8-47c5-a05d-d4f1d2221d21",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 857.30235908443228,
+            "y": 217.95936219669784
+          },
+          "nodeIndex": "dim_report_product_group",
+          "nodeLineageTag": "2fececb9-d59d-4c34-b3f7-63899fc1d7e8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1446.643362657712,
+            "y": 1242.5628860563163
+          },
+          "nodeIndex": "dim_sector_series",
+          "nodeLineageTag": "2c5c8e22-7fd1-4e26-b898-c6ec4f94f1c0",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1022.4536335301423,
+            "y": 582.5673996487676
+          },
+          "nodeIndex": "dim_source",
+          "nodeLineageTag": "54ec583c-2c1f-4472-85de-ae5f7b0abb99",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 814.66168366400279,
+            "y": 423.42932534053796
+          },
+          "nodeIndex": "dim_year",
+          "nodeLineageTag": "668e5406-ffed-4627-86c3-5d2fa7ad63e7",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 524.80846710532921,
+            "y": 562.40260962905268
+          },
+          "nodeIndex": "fact_comtrade_bilateral",
+          "nodeLineageTag": "d4503519-671a-4420-9b92-f61d7731a8f5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 467.72942879970208,
+            "y": 919.52430081741954
+          },
+          "nodeIndex": "fact_comtrade_world",
+          "nodeLineageTag": "39016d1e-dd75-4b08-aafb-be4f744ee401",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1422.9506119683324,
+            "y": 582.47468284762363
+          },
+          "nodeIndex": "fact_industrial_milestone",
+          "nodeLineageTag": "089bcabf-a390-4026-a109-67304699d7a0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 235.60383904601142,
+            "y": 562.34643386560913
+          },
+          "nodeIndex": "fact_morocco_caf_import",
+          "nodeLineageTag": "810293be-ce41-4d07-b8a8-087b423d3c9b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 412.647208367497,
+            "y": 0
+          },
+          "nodeIndex": "fact_report_partner_trade",
+          "nodeLineageTag": "67a9c1a0-d092-42fc-8c15-79618ddad7bc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1273.6610575708974,
+            "y": 939.27778236892664
+          },
+          "nodeIndex": "fact_sector_export",
+          "nodeLineageTag": "d1992f24-a95d-4b69-88c9-98c5172eabd8",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1212.2058935261743,
+            "y": 303.618588690686
+          },
+          "nodeIndex": "fact_vehicle_production",
+          "nodeLineageTag": "69211523-8a4b-4976-9d91-de6f467d3664",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1942.3549552282091,
+            "y": 585.28144302815815
+          },
+          "nodeIndex": "scenario_reallocation",
+          "nodeLineageTag": "a4207f7a-5c85-492b-8dc1-ec4e2eecc4d8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 59,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [],
+      "name": "Layout 1",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Layout 1",
+  "defaultDiagram": "All tables"
+}

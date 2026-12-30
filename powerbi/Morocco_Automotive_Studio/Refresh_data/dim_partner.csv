@@ -1,0 +1,157 @@
+﻿partner_key,partner_name,un_partner_code,iso3,partner_type
+ODC:AUTRES PAYS,AUTRES PAYS,,,residual
+ODC:MONACO,MONACO,,,unmapped
+REPORT:Other countries,Other countries,,,residual
+UN:0,World,0,,world
+UN:100,Bulgaria,100,BGR,area
+UN:112,Belarus,112,BLR,area
+UN:116,Cambodia,116,KHM,area
+UN:12,Algeria,12,DZA,area
+UN:120,Cameroon,120,CMR,area
+UN:124,Canada,124,CAN,area
+UN:140,Central African Rep.,140,CAF,area
+UN:144,Sri Lanka,144,LKA,area
+UN:152,Chile,152,CHL,area
+UN:156,China,156,CHN,area
+UN:158,"Taiwan, Province of China",158,TWN,area
+UN:170,Colombia,170,COL,area
+UN:175,Mayotte (Overseas France),175,MYT,area
+UN:178,Congo,178,COG,area
+UN:180,Dem. Rep. of the Congo,180,COD,area
+UN:188,Costa Rica,188,CRI,area
+UN:191,Croatia,191,HRV,area
+UN:196,Cyprus,196,CYP,area
+UN:20,Andorra,20,AND,area
+UN:203,Czechia,203,CZE,area
+UN:204,Benin,204,BEN,area
+UN:208,Denmark,208,DNK,area
+UN:212,Dominica,212,DMA,area
+UN:214,Dominican Rep.,214,DOM,area
+UN:222,El Salvador,222,SLV,area
+UN:226,Equatorial Guinea,226,GNQ,area
+UN:231,Ethiopia,231,ETH,area
+UN:232,Eritrea,232,ERI,area
+UN:233,Estonia,233,EST,area
+UN:24,Angola,24,AGO,area
+UN:246,Finland,246,FIN,area
+UN:251,France,251,FRA,area
+UN:258,French Polynesia,258,,residual
+UN:262,Djibouti,262,DJI,area
+UN:266,Gabon,266,GAB,area
+UN:268,Georgia,268,GEO,area
+UN:270,Gambia,270,GMB,area
+UN:275,State of Palestine,275,PSE,area
+UN:276,Germany,276,DEU,area
+UN:288,Ghana,288,GHA,area
+UN:292,Gibraltar,292,GIB,area
+UN:300,Greece,300,GRC,area
+UN:304,Greenland,304,GRL,area
+UN:31,Azerbaijan,31,AZE,area
+UN:32,Argentina,32,ARG,area
+UN:320,Guatemala,320,GTM,area
+UN:324,Guinea,324,GIN,area
+UN:328,Guyana,328,GUY,area
+UN:340,Honduras,340,HND,area
+UN:344,"China, Hong Kong SAR",344,HKG,area
+UN:348,Hungary,348,HUN,area
+UN:352,Iceland,352,ISL,area
+UN:36,Australia,36,AUS,area
+UN:360,Indonesia,360,,residual
+UN:364,Iran,364,IRN,area
+UN:368,Iraq,368,IRQ,area
+UN:372,Ireland,372,IRL,area
+UN:376,Israel,376,ISR,area
+UN:380,Italy,380,ITA,area
+UN:384,Côte d'Ivoire,384,CIV,area
+UN:388,Jamaica,388,JAM,area
+UN:392,Japan,392,JPN,area
+UN:398,Kazakhstan,398,KAZ,area
+UN:40,Austria,40,AUT,area
+UN:400,Jordan,400,JOR,area
+UN:410,Rep. of Korea,410,KOR,area
+UN:414,Kuwait,414,KWT,area
+UN:422,Lebanon,422,LBN,area
+UN:428,Latvia,428,LVA,area
+UN:430,Liberia,430,LBR,area
+UN:434,Libya,434,LBY,area
+UN:438,Liechtenstein,438,LIE,area
+UN:440,Lithuania,440,LTU,area
+UN:442,Luxembourg,442,LUX,area
+UN:446,"China, Macao SAR",446,MAC,area
+UN:450,Madagascar,450,MDG,area
+UN:458,Malaysia,458,MYS,area
+UN:466,Mali,466,MLI,area
+UN:470,Malta,470,MLT,area
+UN:478,Mauritania,478,MRT,area
+UN:48,Bahrain,48,BHR,area
+UN:480,Mauritius,480,MUS,area
+UN:484,Mexico,484,MEX,area
+UN:490,"Other Asia, nes",490,,residual
+UN:498,Rep. of Moldova,498,MDA,area
+UN:499,Montenegro,499,MNE,area
+UN:504,Morocco,504,MAR,area
+UN:51,Armenia,51,ARM,area
+UN:512,Oman,512,OMN,area
+UN:524,Nepal,524,NPL,area
+UN:528,Netherlands,528,NLD,area
+UN:540,New Caledonia,540,NCL,area
+UN:554,New Zealand,554,NZL,area
+UN:558,Nicaragua,558,NIC,area
+UN:56,Belgium,56,BEL,area
+UN:562,Niger,562,NER,area
+UN:566,Nigeria,566,NGA,area
+UN:570,Niue,570,NIU,area
+UN:579,Norway,579,NOR,area
+UN:581,United States Minor Outlying Islands,581,UMI,area
+UN:586,Pakistan,586,PAK,area
+UN:591,Panama,591,PAN,area
+UN:600,Paraguay,600,PRY,area
+UN:604,Peru,604,PER,area
+UN:608,Philippines,608,,residual
+UN:616,Poland,616,POL,area
+UN:620,Portugal,620,PRT,area
+UN:624,Guinea-Bissau,624,GNB,area
+UN:630,Puerto Rico,630,PRI,area
+UN:634,Qatar,634,QAT,area
+UN:642,Romania,642,ROU,area
+UN:643,Russian Federation,643,RUS,area
+UN:666,Saint Pierre and Miquelon,666,SPM,area
+UN:674,San Marino,674,SMR,area
+UN:68,Bolivia (Plurinational State of),68,BOL,area
+UN:682,Saudi Arabia,682,SAU,area
+UN:686,Senegal,686,SEN,area
+UN:688,Serbia,688,SRB,area
+UN:694,Sierra Leone,694,SLE,area
+UN:699,India,699,IND,area
+UN:70,Bosnia Herzegovina,70,BIH,area
+UN:702,Singapore,702,SGP,area
+UN:703,Slovakia,703,SVK,area
+UN:704,Viet Nam,704,VNM,area
+UN:705,Slovenia,705,SVN,area
+UN:710,South Africa,710,ZAF,area
+UN:716,Zimbabwe,716,ZWE,area
+UN:724,Spain,724,ESP,area
+UN:729,Sudan,729,SDN,area
+UN:740,Suriname,740,SUR,area
+UN:748,Eswatini,748,SWZ,area
+UN:752,Sweden,752,SWE,area
+UN:757,Switzerland,757,CHE,area
+UN:76,Brazil,76,BRA,area
+UN:760,Syria,760,SYR,area
+UN:764,Thailand,764,THA,area
+UN:768,Togo,768,TGO,area
+UN:784,United Arab Emirates,784,ARE,area
+UN:788,Tunisia,788,TUN,area
+UN:792,Türkiye,792,TUR,area
+UN:795,Turkmenistan,795,TKM,area
+UN:8,Albania,8,ALB,area
+UN:804,Ukraine,804,UKR,area
+UN:807,North Macedonia,807,MKD,area
+UN:818,Egypt,818,EGY,area
+UN:826,United Kingdom,826,GBR,area
+UN:831,Guernsey,831,GGY,area
+UN:842,USA,842,USA,area
+UN:854,Burkina Faso,854,BFA,area
+UN:887,Yemen,887,YEM,area
+UN:899,"Areas, nes",899,,residual
+UN:90,Solomon Isds,90,SLB,area

@@ -1,0 +1,13 @@
+﻿year,flow_key,report_group_key,published_total_million_mad,source_table
+2023,M,passenger_cars,25146,T1-20
+2023,M,passenger_vehicle_parts,30834,T1-19
+2023,X,insulated_electrical_wires_cables,47997,T2-17
+2023,X,passenger_cars,64777,T2-19
+2024,M,passenger_cars,28630,T1-20
+2024,M,passenger_vehicle_parts,33608,T1-19
+2024,X,insulated_electrical_wires_cables,47730,T2-17
+2024,X,passenger_cars,67998,T2-19
+2025,M,passenger_cars,39436,T1-20
+2025,M,passenger_vehicle_parts,33872,T1-19
+2025,X,insulated_electrical_wires_cables,56005,T2-17
+2025,X,passenger_cars,59113,T2-19

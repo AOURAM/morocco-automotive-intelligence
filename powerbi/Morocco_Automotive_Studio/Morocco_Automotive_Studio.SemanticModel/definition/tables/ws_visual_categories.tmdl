@@ -1,0 +1,81 @@
+table ws_visual_categories
+
+	measure 'Export partition' = VAR p = [WS UN export top 3] RETURN IF(ISBLANK(p), BLANK(), SWITCH(SELECTEDVALUE(ws_visual_categories[Label]), "Top three", p, "All other buckets", 1-p))
+		formatString: 0.0%
+	measure 'Export partition color' = IF(SELECTEDVALUE(ws_visual_categories[Label]) = "Top three", "#B23C2C", "#79A889")
+	measure 'EV product China share' = SWITCH(SELECTEDVALUE(ws_visual_categories[Label]), "Batteries", [WS Battery China share], "Wiring sets", [WS Wiring China share], "Electric cars", [WS EV China share])
+		formatString: 0.0%
+	measure 'Scenario China million' = SWITCH(SELECTEDVALUE(ws_visual_categories[Label]), "Before", [WS Scenario baseline million], "After", [WS Scenario remaining million])
+		formatString: #,0.0
+	measure 'Scenario other million' = VAR market = [Scenario market million] RETURN IF(NOT ISBLANK(market), market - [Scenario China million])
+		formatString: #,0.0
+	measure 'Scenario market million' = VAR y = SELECTEDVALUE(dim_year[year],2025) RETURN DIVIDE(CALCULATE([CAF market total MAD], REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code]="8708"), 1000000)
+		formatString: #,0.0
+	measure 'Scenario reduction pp' = VAR b = [WS Scenario share before] VAR a = [WS Scenario share after] RETURN IF(NOT ISBLANK(b) && NOT ISBLANK(a), (b-a)*100)
+		formatString: 0.0 "pp"
+	measure 'Scenario non-China after million' = [Scenario market million] - [WS Scenario remaining million]
+		formatString: #,0.0
+	measure 'Scenario other share after' = VAR a = [WS Scenario share after] RETURN IF(NOT ISBLANK(a), 1-a)
+		formatString: 0.0%
+
+	measure 'V5 CAF top amount' = VAR country = SELECTEDVALUE(dim_partner[partner_name]) VAR candidates = TOPN(10, FILTER(ADDCOLUMNS(ALL(dim_partner[partner_name]), "@Import", CALCULATE([WS CAF supplier million MAD])), [@Import] > 0), [@Import], DESC, dim_partner[partner_name], ASC) RETURN IF(NOT ISBLANK(country) && CONTAINS(candidates, dim_partner[partner_name], country), [WS CAF supplier million MAD])
+		formatString: #,0.0
+
+	measure 'V5 CAF top share' = IF(NOT ISBLANK([V5 CAF top amount]), [WS CAF supplier share])
+		formatString: 0.0%
+
+	measure 'V5 CAF rank' = IF(NOT ISBLANK([V5 CAF top amount]), [WS CAF rank])
+		formatString: 0
+
+	measure 'V5 UN import top amount' = VAR country = SELECTEDVALUE(dim_partner[partner_name]) VAR candidates = TOPN(10, FILTER(ADDCOLUMNS(ALL(dim_partner[partner_name]), "@Import", CALCULATE([WS UN supplier million])), [@Import] > 0), [@Import], DESC, dim_partner[partner_name], ASC) RETURN IF(NOT ISBLANK(country) && CONTAINS(candidates, dim_partner[partner_name], country), [WS UN supplier million])
+		formatString: #,0.0
+
+	measure 'V5 UN import top share' = IF(NOT ISBLANK([V5 UN import top amount]), [WS UN supplier share])
+		formatString: 0.0%
+
+	measure 'V5 UN import rank' = IF(NOT ISBLANK([V5 UN import top amount]), [WS UN supplier rank])
+		formatString: 0
+
+	measure 'V5 UN export top amount' = VAR country = SELECTEDVALUE(dim_partner[partner_name]) VAR candidates = TOPN(10, FILTER(ADDCOLUMNS(ALL(dim_partner[partner_name]), "@Import", CALCULATE([WS UN destination million])), [@Import] > 0), [@Import], DESC, dim_partner[partner_name], ASC) RETURN IF(NOT ISBLANK(country) && CONTAINS(candidates, dim_partner[partner_name], country), [WS UN destination million])
+		formatString: #,0.0
+
+	measure 'V5 UN export top share' = IF(NOT ISBLANK([V5 UN export top amount]), [WS UN destination share])
+		formatString: 0.0%
+
+	measure 'V5 UN export rank' = IF(NOT ISBLANK([V5 UN export top amount]), [WS UN export rank])
+		formatString: 0
+
+	measure 'V5 Scenario partner baseline' = VAR y = SELECTEDVALUE(dim_year[year],2025) RETURN CALCULATE([CAF imports MAD million], REMOVEFILTERS(dim_year), dim_year[year]=y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code]="8708")
+		formatString: #,0.0
+
+
+
+
+
+
+
+	measure 'V5 CAF market million' = [WS CAF market billion MAD]*1000
+		formatString: #,0.0
+
+	column Kind
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kind]
+
+	column Label
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Label]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+	partition ws_visual_categories = calculated
+		mode: import
+		source = DATATABLE("Kind", STRING, "Label", STRING, "Order", INTEGER, {{"Export","Top three",1},{"Export","All other buckets",2},{"EV","Batteries",3},{"EV","Wiring sets",4},{"EV","Electric cars",5},{"Scenario","Before",6},{"Scenario","After",7}})

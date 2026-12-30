@@ -1,0 +1,7 @@
+﻿year,country_key,vehicles_produced,scope,source_key,source_row
+2019,UN:504,403218,All vehicles,reference/morocco_vehicle_production.csv,1
+2021,UN:504,403007,All vehicles,reference/morocco_vehicle_production.csv,2
+2022,UN:504,464864,All vehicles,reference/morocco_vehicle_production.csv,3
+2023,UN:504,535825,All vehicles,reference/morocco_vehicle_production.csv,4
+2024,UN:504,559645,All vehicles,reference/morocco_vehicle_production.csv,5
+2025,UN:504,501965,All vehicles,reference/morocco_vehicle_production.csv,6

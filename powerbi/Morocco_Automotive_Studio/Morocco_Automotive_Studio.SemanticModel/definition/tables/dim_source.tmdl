@@ -1,0 +1,74 @@
+table dim_source
+	lineageTag: ff7dfb60-cb8a-4194-ae60-555ee4752dfa
+
+	column source_key
+		dataType: string
+		lineageTag: 29ba61d2-3b32-435d-b83c-2d97f9d4121a
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column publisher
+		dataType: string
+		lineageTag: 5f7a0447-a5a9-41fb-8255-45b20a719ce2
+		summarizeBy: none
+		sourceColumn: publisher
+
+	column file_path
+		dataType: string
+		lineageTag: aa21d56f-5429-43f1-9e59-7f461f2dc2eb
+		summarizeBy: none
+		sourceColumn: file_path
+
+	column url
+		dataType: string
+		lineageTag: 93c30a56-28e6-4dd8-b6ff-5e4f1fc2bfbc
+		summarizeBy: none
+		sourceColumn: url
+
+	column coverage
+		dataType: string
+		lineageTag: 021591ad-6f98-462e-a1bc-9846d7fade78
+		summarizeBy: none
+		sourceColumn: coverage
+
+	column grain
+		dataType: string
+		lineageTag: 1c2c27ee-c82e-4038-8e8d-3d702da24279
+		summarizeBy: none
+		sourceColumn: grain
+
+	column units
+		dataType: string
+		lineageTag: e723a243-ea63-489e-a729-784a007f0912
+		summarizeBy: none
+		sourceColumn: units
+
+	column notes
+		dataType: string
+		lineageTag: fa1f6a09-b056-45f8-92f0-1c7519b5d501
+		summarizeBy: none
+		sourceColumn: notes
+
+	column access_date
+		dataType: string
+		lineageTag: 59f304b2-f59e-4e6f-a021-a8291d01314f
+		summarizeBy: none
+		sourceColumn: access_date
+
+	column publication_status
+		dataType: string
+		lineageTag: edc822b7-fb2e-4f61-b34c-faffe7f9b367
+		summarizeBy: none
+		sourceColumn: publication_status
+
+	partition dim_source = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_source.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"source_key", type text}, {"publisher", type text}, {"file_path", type text}, {"url", type text}, {"coverage", type text}, {"grain", type text}, {"units", type text}, {"notes", type text}, {"access_date", type text}, {"publication_status", type text}}, "en-US")
+				in
+					Typed
+

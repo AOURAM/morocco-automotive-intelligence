@@ -1,0 +1,45 @@
+table dim_partner
+	lineageTag: 0e035cc5-8687-49f0-b3ea-106fade29495
+
+	column partner_key
+		dataType: string
+		lineageTag: 6c70798a-ce84-4abc-9202-5a80aff82947
+		summarizeBy: none
+		sourceColumn: partner_key
+
+	column partner_name
+		dataType: string
+		lineageTag: 27810f99-ee6a-42f7-944b-2199a4ffc3ac
+		summarizeBy: none
+		sourceColumn: partner_name
+
+	column un_partner_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d3d3b3a-b8ab-4cdd-995e-36cfbf3412d2
+		summarizeBy: none
+		sourceColumn: un_partner_code
+
+	column iso3
+		dataType: string
+		lineageTag: 4fb17204-848e-4410-a699-4c78a4e72f0a
+		summarizeBy: none
+		sourceColumn: iso3
+
+	column partner_type
+		dataType: string
+		lineageTag: 42a9ecb4-5554-42d6-952d-d0c60279563f
+		summarizeBy: none
+		sourceColumn: partner_type
+
+	partition dim_partner = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_partner.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"partner_key", type text}, {"partner_name", type text}, {"un_partner_code", Int64.Type}, {"iso3", type text}, {"partner_type", type text}}, "en-US")
+				in
+					Typed
+

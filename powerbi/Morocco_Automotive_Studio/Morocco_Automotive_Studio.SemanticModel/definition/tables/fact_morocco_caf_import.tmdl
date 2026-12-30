@@ -1,0 +1,221 @@
+table fact_morocco_caf_import
+	lineageTag: af3c2439-3cac-4e39-95c2-954b80d09af5
+
+	measure 'WS CAF market billion MAD' = VAR y = SELECTEDVALUE(dim_year[year],2025) VAR h = SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN DIVIDE(CALCULATE([CAF market total MAD], REMOVEFILTERS(dim_year), dim_year[year] = y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = h),1000000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF supplier million MAD' = VAR y = SELECTEDVALUE(dim_year[year],2025) VAR h = SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN DIVIDE(CALCULATE([CAF imports MAD], REMOVEFILTERS(dim_year), dim_year[year] = y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = h),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF supplier share' = VAR y = SELECTEDVALUE(dim_year[year],2025) VAR h = SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN CALCULATE([CAF partner share], REMOVEFILTERS(dim_year), dim_year[year] = y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF China share' = VAR y = SELECTEDVALUE(dim_year[year],2025) VAR h = SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN CALCULATE([CAF China share], REMOVEFILTERS(dim_year), dim_year[year] = y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF top 3' = VAR y = SELECTEDVALUE(dim_year[year],2025) VAR h = SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN CALCULATE([CAF top 3 bucket share], REMOVEFILTERS(dim_year), dim_year[year] = y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = h)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF HHI upper' = VAR y = SELECTEDVALUE(dim_year[year],2025) VAR h = SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN CALCULATE([CAF HHI upper bound], REMOVEFILTERS(dim_year), dim_year[year] = y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = h)
+		formatString: #,##0
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF growth' = VAR y = SELECTEDVALUE(dim_year[year],2025) VAR h = SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN CALCULATE([CAF imports YoY], REMOVEFILTERS(dim_year), dim_year[year] = y, REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = h)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF rank' = VAR v=[WS CAF supplier million MAD] RETURN IF(NOT ISBLANK(v),RANKX(ALL(dim_partner[partner_name]),[WS CAF supplier million MAD],v,DESC,DENSE))
+		formatString: 0
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF top 10 value' = IF([WS CAF rank]<=10,[WS CAF supplier million MAD])
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF historical value billion MAD' = VAR y = SELECTEDVALUE(dim_year[year],2025) VAR h = SELECTEDVALUE(dim_hs_product[hs4_code],"8708") RETURN DIVIDE(CALCULATE([CAF market total MAD], REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = h),1000000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+
+	measure 'WS CAF year' = SELECTEDVALUE(dim_year[year],2025)
+		formatString: 0
+		displayFolder: Workspace visuals
+
+	measure 'WS CAF HS4' = SELECTEDVALUE(dim_hs_product[hs4_code],"8708")
+		displayFolder: Workspace visuals
+
+	measure 'WS Scenario other suppliers MAD million' = VAR y=SELECTEDVALUE(dim_year[year],2025) RETURN CALCULATE([CAF imports MAD million],REMOVEFILTERS(dim_year),dim_year[year]=y,REMOVEFILTERS(dim_hs_product),dim_hs_product[hs4_code]="8708",KEEPFILTERS(dim_partner[partner_key]<>"UN:156"))
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS Scenario alternative rank' = VAR v=[WS Scenario other suppliers MAD million] RETURN IF(NOT ISBLANK(v),RANKX(ALL(dim_partner[partner_name]),[WS Scenario other suppliers MAD million],v,DESC,DENSE))
+		formatString: 0
+		displayFolder: Workspace visuals
+
+	measure 'WS Scenario alternative top 10' = IF([WS Scenario alternative rank]<=10,[WS Scenario other suppliers MAD million])
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+
+	/// Office des Changes HS87 CAF query; not all national imports.
+	measure 'CAF imports MAD' = DIVIDE(SUM(fact_morocco_caf_import[trade_value_mad_milli]), 1000)
+		formatString: #,##0.00
+		displayFolder: CAF imports
+		lineageTag: d70964e2-4492-4616-86df-0d0bebe7841e
+
+	/// MAD millions.
+	measure 'CAF imports MAD million' = DIVIDE([CAF imports MAD], 1000000)
+		formatString: #,##0.00
+		displayFolder: CAF imports
+		lineageTag: a1746aae-297b-4bfa-915c-b514eff2ba23
+
+	/// All partner buckets in current product and year context.
+	measure 'CAF market total MAD' = CALCULATE([CAF imports MAD], REMOVEFILTERS(dim_partner))
+		formatString: #,##0.00
+		displayFolder: CAF concentration
+		lineageTag: e08a24d8-31f3-4172-b418-1b41d6b4b81e
+
+	/// Includes other/residual buckets; denominator ignores partner filters.
+	measure 'CAF partner share' = DIVIDE([CAF imports MAD], [CAF market total MAD])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CAF concentration
+		lineageTag: c51e5b08-e9ad-4d13-aa26-af5497deb203
+
+	/// China origin in the CAF query; fixed partner.
+	measure 'CAF China imports MAD' = CALCULATE([CAF imports MAD], REMOVEFILTERS(dim_partner), dim_partner[partner_key] = "UN:156")
+		formatString: #,##0.00
+		displayFolder: CAF concentration
+		lineageTag: 93588da9-048a-48a6-be7f-985272663389
+
+	/// China CAF share of the selected HS scope.
+	measure 'CAF China share' = DIVIDE([CAF China imports MAD], [CAF market total MAD])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CAF concentration
+		lineageTag: c9268943-e654-4caa-baac-237274931c39
+
+	/// Prior calendar year; missing periods remain blank.
+	measure 'CAF imports YoY' = VAR y = SELECTEDVALUE(dim_year[year]) VAR v = [CAF imports MAD] VAR prev = CALCULATE([CAF imports MAD], REMOVEFILTERS(dim_year), dim_year[year] = y - 1) RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(v) && NOT ISBLANK(prev), DIVIDE(v - prev, prev))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CAF imports
+		lineageTag: 0f1844cb-cef9-49cb-8604-24eac5e53288
+
+	/// Observed partner buckets, not a count of individual countries.
+	measure 'CAF partner buckets' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, COUNTROWS(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v]))))
+		formatString: #,##0
+		displayFolder: CAF concentration
+		lineageTag: c448c2cf-ea1a-49b6-9605-81d57ff68f38
+
+	/// Exactly three largest buckets; residual can be a bucket.
+	measure 'CAF top 3 bucket share' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, DIVIDE(SUMX(TOPN(3, FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])), [@v], DESC, dim_partner[partner_key], ASC), [@v]), total))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CAF concentration
+		lineageTag: a5ca96e0-dbaf-426f-a215-4d8442d1cae5
+
+	/// Residual buckets treated as one bucket; upper bound.
+	measure 'CAF HHI upper bound' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])), POWER(DIVIDE([@v], total), 2)) * 10000)
+		formatString: 0.00
+		displayFolder: CAF concentration
+		lineageTag: 2696837c-682d-45b3-bd04-74f1fcaab2bf
+
+	/// Only identified area shares squared; lower bound.
+	measure 'CAF HHI lower bound' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner), dim_partner[partner_type] = "area"), NOT ISBLANK([@v])), POWER(DIVIDE([@v], total), 2)) * 10000)
+		formatString: 0.00
+		displayFolder: CAF concentration
+		lineageTag: 9d770404-2c47-4a01-a858-73a1ce1d37b8
+
+	/// Share outside identified area buckets.
+	measure 'CAF unresolved share' = VAR total = [CAF market total MAD] RETURN IF(HASONEVALUE(dim_year[year]) && total > 0, 1 - DIVIDE(SUMX(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner), dim_partner[partner_type] = "area"), NOT ISBLANK([@v])), [@v]), total))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CAF concentration
+		lineageTag: 3e849793-882f-4f53-994e-e9408a950f6a
+
+	/// Dense rank among all buckets; not necessarily named countries.
+	measure 'CAF China bucket rank' = VAR China = [CAF China imports MAD] VAR b = FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES(dim_partner[partner_key]), "@v", [CAF imports MAD]), REMOVEFILTERS(dim_partner)), NOT ISBLANK([@v])) RETURN IF(HASONEVALUE(dim_year[year]) && NOT ISBLANK(China), 1 + COUNTROWS(DISTINCT(SELECTCOLUMNS(FILTER(b, [@v] > China), "v", [@v]))))
+		formatString: #,##0
+		displayFolder: CAF concentration
+		lineageTag: e7d16810-6f30-4676-b1ad-6a536dbc9e7a
+
+	measure 'Supplier change' = VAR selectedProduct=SELECTEDVALUE(dim_hs_product[hs4_code],"8708") VAR amountNow=CALCULATE([CAF imports MAD million],REMOVEFILTERS(dim_year),dim_year[year]=2025,REMOVEFILTERS(dim_hs_product),dim_hs_product[hs4_code]=selectedProduct) VAR priorAmount=CALCULATE([CAF imports MAD million],REMOVEFILTERS(dim_year),dim_year[year]=2024,REMOVEFILTERS(dim_hs_product),dim_hs_product[hs4_code]=selectedProduct) RETURN IF(NOT ISBLANK([V5 CAF top amount]),amountNow-priorAmount)
+		formatString: +#,0.0;-#,0.0;0.0
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: e201843c-32a7-4802-8cf8-aa40c8421198
+		summarizeBy: none
+		sourceColumn: year
+
+	column product_key
+		dataType: string
+		lineageTag: 218c63b9-68b9-41e7-a42f-7697c049c577
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column partner_key
+		dataType: string
+		lineageTag: 53043cd9-758a-4e3f-b721-0d25d4398818
+		summarizeBy: none
+		sourceColumn: partner_key
+
+	column flow_key
+		dataType: string
+		lineageTag: 8300b2cd-10dc-4575-8340-16b719394d7a
+		summarizeBy: none
+		sourceColumn: flow_key
+
+	column source_key
+		dataType: string
+		lineageTag: 5bc74386-84a7-4323-aaa0-c07fa89fbdf4
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column source_row
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f4c49d7-c516-4e98-a898-720b4450d658
+		summarizeBy: none
+		sourceColumn: source_row
+
+	column source_partner_label
+		dataType: string
+		lineageTag: 3e41831d-def1-49c3-8653-412dfb7ab80b
+		summarizeBy: none
+		sourceColumn: source_partner_label
+
+	column source_product_label
+		dataType: string
+		lineageTag: b2a15627-f4a0-4335-a1ae-182cf70ce136
+		summarizeBy: none
+		sourceColumn: source_product_label
+
+	column trade_value_mad_milli
+		dataType: int64
+		formatString: 0
+		lineageTag: 11253ef6-583e-4b70-b398-f279635c88cc
+		summarizeBy: none
+		sourceColumn: trade_value_mad_milli
+
+	column net_weight_kg_milli
+		dataType: int64
+		formatString: 0
+		lineageTag: 70a082b1-8d4d-487a-a4c7-c90e05a53d79
+		summarizeBy: none
+		sourceColumn: net_weight_kg_milli
+
+	partition fact_morocco_caf_import = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_morocco_caf_import.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"product_key", type text}, {"partner_key", type text}, {"flow_key", type text}, {"source_key", type text}, {"source_row", Int64.Type}, {"source_partner_label", type text}, {"source_product_label", type text}, {"trade_value_mad_milli", Int64.Type}, {"net_weight_kg_milli", Int64.Type}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,73 @@
+﻿year,report_group_key,partner_key,flow_key,trade_value_million_mad,partner_is_residual,source_key,source_table,printed_page,source_row
+2023,insulated_electrical_wires_cables,REPORT:Other countries,X,8488,1,reference/morocco_annual_report_partner_trade.csv,T2-17,40,42
+2023,insulated_electrical_wires_cables,UN:251,X,11103,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,38
+2023,insulated_electrical_wires_cables,UN:276,X,4129,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,39
+2023,insulated_electrical_wires_cables,UN:380,X,3572,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,41
+2023,insulated_electrical_wires_cables,UN:724,X,16020,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,37
+2023,insulated_electrical_wires_cables,UN:826,X,4685,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,40
+2023,passenger_cars,REPORT:Other countries,M,12370,1,reference/morocco_annual_report_partner_trade.csv,T1-20,29,24
+2023,passenger_cars,REPORT:Other countries,X,17524,1,reference/morocco_annual_report_partner_trade.csv,T2-19,40,60
+2023,passenger_cars,UN:156,M,451,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,22
+2023,passenger_cars,UN:203,M,2649,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,21
+2023,passenger_cars,UN:251,X,20537,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,55
+2023,passenger_cars,UN:276,M,4840,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,19
+2023,passenger_cars,UN:276,X,3929,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,58
+2023,passenger_cars,UN:380,X,10172,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,56
+2023,passenger_cars,UN:724,M,3125,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,20
+2023,passenger_cars,UN:724,X,7110,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,57
+2023,passenger_cars,UN:792,M,1711,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,23
+2023,passenger_cars,UN:792,X,5505,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,59
+2023,passenger_vehicle_parts,REPORT:Other countries,M,5350,1,reference/morocco_annual_report_partner_trade.csv,T1-19,29,6
+2023,passenger_vehicle_parts,UN:156,M,1806,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,4
+2023,passenger_vehicle_parts,UN:251,M,11146,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,2
+2023,passenger_vehicle_parts,UN:620,M,1985,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,5
+2023,passenger_vehicle_parts,UN:642,M,3783,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,3
+2023,passenger_vehicle_parts,UN:724,M,6764,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,1
+2024,insulated_electrical_wires_cables,REPORT:Other countries,X,9230,1,reference/morocco_annual_report_partner_trade.csv,T2-17,40,48
+2024,insulated_electrical_wires_cables,UN:251,X,10663,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,44
+2024,insulated_electrical_wires_cables,UN:276,X,5557,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,45
+2024,insulated_electrical_wires_cables,UN:380,X,2775,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,47
+2024,insulated_electrical_wires_cables,UN:724,X,14190,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,43
+2024,insulated_electrical_wires_cables,UN:826,X,5314,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,46
+2024,passenger_cars,REPORT:Other countries,M,12254,1,reference/morocco_annual_report_partner_trade.csv,T1-20,29,30
+2024,passenger_cars,REPORT:Other countries,X,19832,1,reference/morocco_annual_report_partner_trade.csv,T2-19,40,66
+2024,passenger_cars,UN:156,M,927,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,28
+2024,passenger_cars,UN:203,M,2726,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,27
+2024,passenger_cars,UN:251,X,19058,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,61
+2024,passenger_cars,UN:276,M,6496,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,25
+2024,passenger_cars,UN:276,X,6068,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,64
+2024,passenger_cars,UN:380,X,12668,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,62
+2024,passenger_cars,UN:724,M,3854,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,26
+2024,passenger_cars,UN:724,X,6818,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,63
+2024,passenger_cars,UN:792,M,2373,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,29
+2024,passenger_cars,UN:792,X,3554,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,65
+2024,passenger_vehicle_parts,REPORT:Other countries,M,6969,1,reference/morocco_annual_report_partner_trade.csv,T1-19,29,12
+2024,passenger_vehicle_parts,UN:156,M,1882,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,10
+2024,passenger_vehicle_parts,UN:251,M,8180,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,8
+2024,passenger_vehicle_parts,UN:620,M,2799,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,11
+2024,passenger_vehicle_parts,UN:642,M,4657,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,9
+2024,passenger_vehicle_parts,UN:724,M,9122,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,7
+2025,insulated_electrical_wires_cables,REPORT:Other countries,X,11894,1,reference/morocco_annual_report_partner_trade.csv,T2-17,40,54
+2025,insulated_electrical_wires_cables,UN:251,X,12607,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,50
+2025,insulated_electrical_wires_cables,UN:276,X,7456,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,51
+2025,insulated_electrical_wires_cables,UN:380,X,2291,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,53
+2025,insulated_electrical_wires_cables,UN:724,X,17303,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,49
+2025,insulated_electrical_wires_cables,UN:826,X,4455,0,reference/morocco_annual_report_partner_trade.csv,T2-17,40,52
+2025,passenger_cars,REPORT:Other countries,M,15713,1,reference/morocco_annual_report_partner_trade.csv,T1-20,29,36
+2025,passenger_cars,REPORT:Other countries,X,18247,1,reference/morocco_annual_report_partner_trade.csv,T2-19,40,72
+2025,passenger_cars,UN:156,M,3385,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,34
+2025,passenger_cars,UN:203,M,4275,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,33
+2025,passenger_cars,UN:251,X,16543,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,67
+2025,passenger_cars,UN:276,M,8775,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,31
+2025,passenger_cars,UN:276,X,5233,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,70
+2025,passenger_cars,UN:380,X,8574,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,68
+2025,passenger_cars,UN:724,M,4454,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,32
+2025,passenger_cars,UN:724,X,6785,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,69
+2025,passenger_cars,UN:792,M,2833,0,reference/morocco_annual_report_partner_trade.csv,T1-20,29,35
+2025,passenger_cars,UN:792,X,3732,0,reference/morocco_annual_report_partner_trade.csv,T2-19,40,71
+2025,passenger_vehicle_parts,REPORT:Other countries,M,7690,1,reference/morocco_annual_report_partner_trade.csv,T1-19,29,18
+2025,passenger_vehicle_parts,UN:156,M,2724,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,16
+2025,passenger_vehicle_parts,UN:251,M,7922,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,14
+2025,passenger_vehicle_parts,UN:620,M,2711,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,17
+2025,passenger_vehicle_parts,UN:642,M,4115,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,15
+2025,passenger_vehicle_parts,UN:724,M,8710,0,reference/morocco_annual_report_partner_trade.csv,T1-19,29,13

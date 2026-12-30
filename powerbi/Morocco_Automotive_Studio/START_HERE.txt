@@ -1,0 +1,16 @@
+MOROCCO  /  AUTOMOTIVE STUDIO
+Maroua El Messari
+
+1. Extract the whole ZIP into a new, short folder, for example C:\AutoStudio.
+2. Open Morocco_Automotive_Studio.pbip directly in Power BI Desktop.
+3. Use the green navigation bar for Executive, Sourcing, EV & China, Export markets and Simulator. No script, HTML file or browser launch is needed.
+
+The report includes a private, uncertified custom visual. Desktop must allow local custom visuals. An organization policy may restrict them. The visual is registered in this project and also provided under Components for manual import if needed. It uses no external network requests. Its only requested privilege is optional file export. If export is unavailable, the visual offers the CSV text for copying.
+
+Each of the five Power BI pages has a full-page visual starting on the matching section. The internal tabs change the view inside the visual and retain in-session choices. They do not switch the Desktop page strip. Using the Desktop page strip opens another instance. Reset restores defaults. Use the top tabs for a continuous demo. The charts are part of the custom visual rather than independent objects in the Power BI selection pane. To edit the layout and calculations see Components/visual.js. The registered payload is in the Report/CustomVisuals folder.
+
+In Simulator, choose 2025, 60% shift, 10% limit and Lowest concentration to match the screenshot. The original HTML default is 20%. At 60%, expect a transfer of 1,270.1 million MAD, remaining China share of 3.3%, and a concentration increase of 89.7 HHI points. The maximum-shift button applies the highest fully covered five-point step without an HHI increase. Growth limits are hypothetical, not verified capacity.
+
+The visual reads StudioFeed from the included model. The same aggregate data snapshot as the approved HTML is embedded for offline fallback. A small status message indicates fallback if the model feed is unavailable or incomplete. This project is for a private portfolio demonstration, not row-level access control. The source years, supported products and milestones follow the approved dashboard. The CSVs in Refresh_data are provided for reference and manual refresh. The original model uses the Desktop folder morocco-automotive-intelligence/data/gold. If you refresh on a different machine, point Data source settings to the extracted CSVs.
+
+The visual was tested in Chromium with a simulated Power BI host. Desktop execution has not been verified.

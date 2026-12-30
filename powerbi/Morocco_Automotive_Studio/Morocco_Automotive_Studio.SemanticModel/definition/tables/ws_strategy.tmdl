@@ -1,0 +1,9 @@
+table ws_strategy
+	column Strategy
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Strategy]
+	partition ws_strategy = calculated
+		mode: import
+		source = DATATABLE("Strategy", STRING, {{"Lowest concentration"},{"Lowest peak growth"}})

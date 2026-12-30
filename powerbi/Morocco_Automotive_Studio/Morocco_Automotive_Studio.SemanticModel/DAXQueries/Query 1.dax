@@ -1,0 +1,22 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+EVALUATE
+UNION(
+    ROW("Table", "dim_year", "ExpectedRows", 13, "ActualRows", COUNTROWS('dim_year')),
+    ROW("Table", "dim_partner", "ExpectedRows", 156, "ActualRows", COUNTROWS('dim_partner')),
+    ROW("Table", "dim_hs_product", "ExpectedRows", 368, "ActualRows", COUNTROWS('dim_hs_product')),
+    ROW("Table", "dim_flow", "ExpectedRows", 3, "ActualRows", COUNTROWS('dim_flow')),
+    ROW("Table", "dim_source", "ExpectedRows", 20, "ActualRows", COUNTROWS('dim_source')),
+    ROW("Table", "dim_report_product_group", "ExpectedRows", 3, "ActualRows", COUNTROWS('dim_report_product_group')),
+    ROW("Table", "dim_sector_series", "ExpectedRows", 5, "ActualRows", COUNTROWS('dim_sector_series')),
+    ROW("Table", "dim_project", "ExpectedRows", 3, "ActualRows", COUNTROWS('dim_project')),
+    ROW("Table", "fact_morocco_caf_import", "ExpectedRows", 5888, "ActualRows", COUNTROWS('fact_morocco_caf_import')),
+    ROW("Table", "fact_comtrade_bilateral", "ExpectedRows", 1309, "ActualRows", COUNTROWS('fact_comtrade_bilateral')),
+    ROW("Table", "fact_comtrade_world", "ExpectedRows", 30, "ActualRows", COUNTROWS('fact_comtrade_world')),
+    ROW("Table", "fact_report_partner_trade", "ExpectedRows", 72, "ActualRows", COUNTROWS('fact_report_partner_trade')),
+    ROW("Table", "fact_sector_export", "ExpectedRows", 60, "ActualRows", COUNTROWS('fact_sector_export')),
+    ROW("Table", "fact_vehicle_production", "ExpectedRows", 6, "ActualRows", COUNTROWS('fact_vehicle_production')),
+    ROW("Table", "fact_industrial_milestone", "ExpectedRows", 3, "ActualRows", COUNTROWS('fact_industrial_milestone')),
+    ROW("Table", "audit_report_partition_total", "ExpectedRows", 12, "ActualRows", COUNTROWS('audit_report_partition_total'))
+)
+ORDER BY [Table]

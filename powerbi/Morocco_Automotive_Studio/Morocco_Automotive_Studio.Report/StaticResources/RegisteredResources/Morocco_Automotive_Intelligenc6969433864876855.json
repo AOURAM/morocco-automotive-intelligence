@@ -1,0 +1,63 @@
+{
+  "name": "Automotive Workspace | Graphite / Racing Red / Forest",
+  "dataColors": [
+    "#B23C2C",
+    "#2C7054",
+    "#79A889",
+    "#D09472",
+    "#7C3B32",
+    "#A9C8B1",
+    "#D5B796",
+    "#446D59",
+    "#C66B50",
+    "#B8C5A9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#232A26",
+  "tableAccent": "#2C7054",
+  "good": "#2C7054",
+  "neutral": "#A08A59",
+  "bad": "#B23C2C",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 32,
+      "color": "#232A26"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#232A26"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#232A26"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#626D64"
+    }
+  },
+  "visualStyles": {
+    "tableEx": {
+      "*": {
+        "actionButtonSection": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "actionButtonSection": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

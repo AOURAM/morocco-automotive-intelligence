@@ -1,0 +1,66 @@
+table scenario_reallocation
+	lineageTag: edd5b81a-6f2b-4a64-b53d-018110c62362
+
+	measure 'WS Scenario baseline million' = VAR y=SELECTEDVALUE(dim_year[year],2025) RETURN DIVIDE(CALCULATE([Scenario baseline China exposure MAD],REMOVEFILTERS(dim_year),dim_year[year]=y),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS Scenario reallocated million' = VAR y=SELECTEDVALUE(dim_year[year],2025) RETURN DIVIDE(CALCULATE([Scenario reallocated exposure MAD],REMOVEFILTERS(dim_year),dim_year[year]=y),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS Scenario remaining million' = VAR y=SELECTEDVALUE(dim_year[year],2025) RETURN DIVIDE(CALCULATE([Scenario remaining China exposure MAD],REMOVEFILTERS(dim_year),dim_year[year]=y),1000000)
+		formatString: #,##0.0
+		displayFolder: Workspace visuals
+
+	measure 'WS Scenario share after' = VAR y=SELECTEDVALUE(dim_year[year],2025) RETURN CALCULATE([Scenario China share after],REMOVEFILTERS(dim_year),dim_year[year]=y)
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+	measure 'WS Scenario share before' = VAR y=SELECTEDVALUE(dim_year[year],2025) RETURN CALCULATE([CAF China share],REMOVEFILTERS(dim_year),dim_year[year]=y,REMOVEFILTERS(dim_hs_product),dim_hs_product[hs4_code]="8708")
+		formatString: 0.0%
+		displayFolder: Workspace visuals
+
+
+
+	/// Single-selection slicer; defaults to 20 percent if none or multiple.
+	measure 'Scenario reallocation rate' = DIVIDE(SELECTEDVALUE(scenario_reallocation[Percent], 20), 100)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Scenario
+		lineageTag: 7587cb26-15ff-4324-8574-a6adbc745277
+
+	/// Fixed HS8708 CAF China baseline, one selected year.
+	measure 'Scenario baseline China exposure MAD' = IF(HASONEVALUE(dim_year[year]), CALCULATE([CAF China imports MAD], REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = "8708"))
+		formatString: #,##0.00
+		displayFolder: Scenario
+		lineageTag: 4ef22631-d52e-4340-b1ca-68480ace9ab9
+
+	/// Hypothetical trade value shifted away from China; not savings or feasibility.
+	measure 'Scenario reallocated exposure MAD' = VAR b = [Scenario baseline China exposure MAD] RETURN IF(NOT ISBLANK(b), b * [Scenario reallocation rate])
+		formatString: #,##0.00
+		displayFolder: Scenario
+		lineageTag: 9ad05d0d-35f5-4552-a662-42bede99846d
+
+	/// Hypothetical remaining exposure.
+	measure 'Scenario remaining China exposure MAD' = VAR b = [Scenario baseline China exposure MAD] RETURN IF(NOT ISBLANK(b), b - [Scenario reallocated exposure MAD])
+		formatString: #,##0.00
+		displayFolder: Scenario
+		lineageTag: 927476c3-0f1a-4f91-854f-145284f4d354
+
+	/// Assumes unchanged total import value and all shifted value allocated elsewhere.
+	measure 'Scenario China share after' = DIVIDE([Scenario remaining China exposure MAD], CALCULATE([CAF market total MAD], REMOVEFILTERS(dim_hs_product), dim_hs_product[hs4_code] = "8708"))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Scenario
+		lineageTag: 43d54692-5af4-41cd-87f7-8ef16fb2bc73
+
+	column Percent
+		dataType: int64
+		formatString: 0
+		lineageTag: fe9d306a-4c48-4307-96e3-8cc09d0c3f44
+		summarizeBy: none
+		sourceColumn: Percent
+
+	partition scenario_reallocation = m
+		mode: import
+		source = Table.FromColumns({List.Numbers(0, 101, 1)}, type table [Percent = Int64.Type])
+

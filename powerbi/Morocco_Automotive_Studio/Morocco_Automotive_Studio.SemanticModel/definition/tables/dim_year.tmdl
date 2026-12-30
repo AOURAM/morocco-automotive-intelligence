@@ -1,0 +1,21 @@
+table dim_year
+	lineageTag: af354b5c-e286-4195-8ca7-30a2a4ca9501
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f20c0d95-d238-434a-8c62-b204724ba5f7
+		summarizeBy: none
+		sourceColumn: year
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_year.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}}, "en-US")
+				in
+					Typed
+
