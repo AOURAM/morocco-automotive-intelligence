@@ -1,51 +1,136 @@
 # Morocco Automotive & EV Supply Chain Intelligence
 
-**Author:** Maroua El Messari  
-**Stage:** Working local data foundation and analytical SQL. Power BI report not yet built.
+**Maroua El Messari** · Data Analytics · Business Intelligence · Data Engineering
 
-## Business problem
-Automotive businesses and analysts need to understand import concentration, cross-border component exposure, export market shifts and Morocco's EV-related industrial development. This project uses genuine publicly accessible customs statistics and published industrial evidence to identify exposure, not to claim factory-level supply contracts or guaranteed savings.
+An end-to-end analytics portfolio project that explores Morocco's automotive export performance, import dependencies, EV-related trade and sourcing alternatives using historical customs statistics and published industry evidence.
 
-## Run locally (Windows)
-The provided SQLite database and the curated CSVs have already been built and tested. Extract the project ZIP to a short local path, open that folder in VS Code, and use the integrated terminal. Python 3.10+ with SQLite 3.37+ is required; the actual build used Python 3.12 and pandas 2.2.3.
+## Business questions
+
+- How has Morocco's automotive industry evolved, and which subsectors contribute most to exports?
+- Which countries supply vehicle parts, and where is import exposure concentrated?
+- How does China exposure differ across EV-related product categories?
+- Which export markets are most important, and how have their shares changed?
+- How could a hypothetical redistribution of vehicle-parts imports affect country concentration and required growth?
+
+## Interactive dashboard
+
+The five-page Power BI Studio combines historical analysis, clickable charts, year and product selectors, and a scenario-based sourcing decision engine.
+
+| Page | Purpose |
+| --- | --- |
+| Executive | Automotive exports, national export share, vehicle production and subsector mix |
+| Sourcing | Import origins, country concentration and selected-year comparisons |
+| EV & China | China exposure across selected products, trade trajectories and industrial milestones |
+| Export markets | Leading destinations, market shares and historical comparisons |
+| Simulator | Proposed import flows, target coverage, concentration impact, alternative objectives and downloadable country plans |
+
+### Decision support example
+
+The simulator uses observed HS 8708 vehicle-parts import values, with a hypothetical maximum growth limit per alternative origin. It compares minimizing overall country concentration (HHI) with minimizing the largest required percentage growth.
+
+For the 2025 baseline, assuming a 10% growth limit for each of the five modeled alternatives:
+
+| Target shift from China | HHI change under lowest concentration |
+| --- | ---: |
+| 15% | −1.1 points |
+| 20% | +4.4 points |
+
+The 15% scenario illustrates a way to reduce both China exposure and modeled concentration within the selected assumptions. The maximum-shift control searches five-percentage-point increments. This is a conditional trade-value scenario; actual supplier capacity, costs, quality, lead times and contractual feasibility require separate validation.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Customs statistics and industry records"] --> B["Python ETL and validation"]
+    B --> C["SQLite analytical model"]
+    C --> D["SQL views and curated CSVs"]
+    D --> E["Power BI semantic model"]
+    E --> F["Interactive dashboard and simulator"]
+```
+
+| Layer | Technology and implementation |
+| --- | --- |
+| Ingestion | Python, CSV and JSON, SHA-256 source verification |
+| Transformation | pandas, exact decimal parsing, source-specific keys and validated fact grains |
+| Storage | SQLite, 7 fact tables, 8 dimensions, constraints and audit tables |
+| Analysis | SQL analytical views, DAX and concentration measures |
+| Presentation | Power BI project (PBIP), Power Query and an interactive JavaScript custom visual |
+| Quality | Python unit tests, source reconciliation and independent scenario calculations |
+
+## Explore the Power BI project
+
+1. Clone or download the repository.
+2. Open [Morocco_Automotive_Studio.pbip](powerbi/Morocco_Automotive_Studio/Morocco_Automotive_Studio.pbip) in Power BI Desktop on Windows. Keep the Report and SemanticModel folders alongside the launcher.
+3. Use the green navigation bar to move between the five sections. Select a year or product to explore the data.
+4. In Simulator, adjust the target shift, growth limit and optimization objective. The decision panel explains the resulting trade-off.
+
+The interface uses a private, uncertified custom visual included in the project. Power BI Desktop must permit local custom visuals. The visual can export the proposed country plan as CSV where that permission is available. The JavaScript implementation is in [Components/visual.js](powerbi/Morocco_Automotive_Studio/Components/visual.js).
+
+For the current setup, Power Query still references paths from the original development machine. If refreshing elsewhere, update the CSV source paths to your authorized local copies. An embedded historical snapshot supports offline visualization when the model feed is incomplete.
+
+See [the dashboard setup notes](powerbi/Morocco_Automotive_Studio/START_HERE.txt) for details. The standalone browser dashboard is maintained separately; no hosted demo is linked from this repository yet.
+
+## Repository structure
+
+```text
+morocco-automotive-intelligence/
+├── src/          # Extraction, transformation, validation and loading
+├── database/     # Schema and analytical views
+├── sql/          # Trade, sourcing and market analysis
+├── tests/        # Reproducible pipeline tests
+├── docs/         # Data dictionary and methodology
+├── powerbi/
+│   ├── relationships.csv
+│   └── Morocco_Automotive_Studio/
+│       ├── Morocco_Automotive_Studio.pbip
+│       ├── Morocco_Automotive_Studio.Report/
+│       ├── Morocco_Automotive_Studio.SemanticModel/
+│       └── Components/
+├── requirements.txt
+└── README.md
+```
+
+The original archive, generated SQLite database and pipeline output directories are local working materials and are excluded by the root Git ignore rules.
+
+## Run the data pipeline locally
+
+Python 3.10+ and SQLite 3.37+ are required. The original build used Python 3.12 and pandas 2.2.3.
+
+The original, validated source archive is required to rebuild the database. Obtain an authorized copy of the expected foundation archive before running the following commands; a fresh public clone alone is insufficient for the full pipeline.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.load --archive "path/to/Morocco_Automotive_Data_Foundation_v0.2.zip"
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m src.query supply_chain_risk
 ```
 
-To regenerate the *generated* database and curated files from the included verified data archive (replaces them explicitly):
-
-```powershell
-.\.venv\Scripts\python.exe -m src.load --rebuild
-```
-
-On macOS/Linux use `.venv/bin/python` instead of the Windows executable. The pipeline makes no web calls. DB and curated CSVs can be used without installing pandas if no rebuild/test is needed. Pandas is used for coverage summaries and audit profiles; exact parsing and SQLite insertion use Decimal and integers.
-
-## What is inside
-- `database/automotive.db`: 7 fact tables, 8 dimensions, source-label bridge, audit tables, 9 analytical views.
-- `database/schema.sql`, `database/analytical_views.sql`: constraints and reusable SQL.
-- `src/extract.py`, `transform.py`, `validate.py`, `load.py`: reproducible load with pinned source hash and raw JSON conversion cross-check.
-- `data/raw/`: original private data-foundation archive (23 files).
-- `data/gold/`: 16 CSV tables for Power Query (8 dimensions + 7 facts + official report totals); keep fact grains separate.
-- `data/processed/`: reconciliations, mapping audit, coverage, analytical view exports, and quality summary.
-- `sql/`: business queries, runnable with `python -m src.query trade_analysis`, `supply_chain_risk` or `market_analysis`.
-- `powerbi/`: model relationship map and setup/type guide; no PBIX or report is included.
-- `tests/`: repeatable tests.
-- `docs/data_dictionary.md`: units, grain, lineage and limitations.
+Use `--rebuild` only when intentionally replacing existing generated outputs. On macOS or Linux use `.venv/bin/python` instead of the Windows executable. Other SQL analysis options are `trade_analysis` and `market_analysis`.
 
 ## Data sources and coverage
+
 | Source | Coverage and use |
-|---|---|
-| [Office des Changes trade portal](https://services.oc.gov.ma/DataBase/CommerceExterieur/requete.htm) | HS87 CAF imports by HS10 and partner 2024–2025 |
-| [UN Comtrade](https://comtrade.un.org/en/api-docs) | HS8703, 8708, 854430, 850760, 870380, annual imports/exports 2022–2024 |
-| [Office des Changes annual report 2025](https://www.oc.gov.ma/fr/publications/rapport-annuel-du-commerce-exterieur-du-maroc-au-titre-de-l-annee-2025) | Published sector exports 2014–2025; selected market breakdowns 2023–2025 |
-| [OICA](https://oica.net/production-statistics/) | Total vehicles produced, 2019 and 2021–2025 |
-| BTR, COBCO, African Development Bank | Three dated project milestones; links in data |
+| --- | --- |
+| [Office des Changes trade portal](https://services.oc.gov.ma/DataBase/CommerceExterieur/requete.htm) | Customs imports, HS87 by HS10 and partner, 2024–2025 |
+| [Office des Changes annual foreign trade report](https://www.oc.gov.ma/fr/publications/rapport-annuel-du-commerce-exterieur-du-maroc-au-titre-de-l-annee-2025) | Sector exports, 2014–2025; selected partner series, 2023–2025 |
+| [UN Comtrade](https://comtrade.un.org/en/api-docs) | Selected automotive and EV-related HS products, 2022–2024 |
+| [OICA production statistics](https://oica.net/production-statistics/) | Vehicle production, 2019 and 2021–2025 |
+| BTR, COBCO and African Development Bank | Published industrial project milestones |
 
-Every source file has its source metadata in the foundation archive and/or `dim_source`. The original archive hash is pinned in `src/extract.py`. Office values are regime-specific; UN values have different source definitions/units. The report's economic categories are not exact HS codes. In Comtrade, 870380 is part of 8703. Battery and wiring categories are not EV-exclusive; group/residual partners are not individual countries.
+## Validation and limitations
 
-## Publication
-**The distributed ZIP is PRIVATE working material.** The Git ignore rules deliberately exclude source archive, SQLite file, curated CSVs, analysis outputs, and PBIX files. Do not remove those rules and publish data until publisher rights, required attribution and distribution terms have been reviewed. Code and documentation are independent of the protected materials. No GitHub upload has been performed. If rights allow, publish derived non-reproducing metrics and screenshots with their scope and source labels.
+- The pipeline verifies source archive hashes, fact grains, keys and data types, and reconciles source totals.
+- The interactive dashboard implementation was tested with 460 dashboard selections and 336 simulator scenarios in a Chromium-based simulated Power BI host. The scenario arithmetic was independently checked against the source import values.
+- Final rendering and refresh in Power BI Desktop remain subject to local verification.
+- Missing observations are preserved. Monetary units and source definitions are kept separate.
+- HS 870380 is a subset of HS 8703. Batteries and wiring may have non-EV uses. Residual partner groups are not necessarily single countries.
+- The simulator uses assumed growth limits and historical trade values. It does not establish spare capacity, quote prices or predict savings.
+
+See the [data dictionary](docs/data_dictionary.md) for source scope, units, methodology and quality checks.
+
+## Data reuse
+
+The project is a portfolio demonstration. Third-party source materials and underlying data retain their respective publisher terms. The historical snapshot and refresh extracts are marked as pending publication review. Do not assume the repository grants redistribution rights to those datasets. Confirm the applicable terms and attribution obligations before republishing them.
+
+**Author:** [Maroua El Messari](https://www.linkedin.com/in/maroua-el-messari-5866ab384/) · [GitHub](https://github.com/AOURAM)
