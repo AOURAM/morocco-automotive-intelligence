@@ -66,7 +66,7 @@ flowchart LR
 
 The interface uses a private, uncertified custom visual included in the project. Power BI Desktop must permit local custom visuals. The visual can export the proposed country plan as CSV where that permission is available. The JavaScript implementation is in [Components/visual.js](powerbi/Morocco_Automotive_Studio/Components/visual.js).
 
-For the current setup, Power Query still references paths from the original development machine. If refreshing elsewhere, update the CSV source paths to your authorized local copies. An embedded historical snapshot supports offline visualization when the model feed is incomplete.
+For a fresh clone, open **Home → Transform data → Edit parameters** in Power BI Desktop and set `DataFolder` to the full path of your authorized `Refresh_data` folder inside the Studio directory (or your generated `data/gold` folder). The default is `C:\AutoStudio\Refresh_data`. Select OK and refresh; all 16 CSV queries use this one parameter. An embedded historical snapshot supports offline visualization if the model feed is incomplete.
 
 See [the dashboard setup notes](powerbi/Morocco_Automotive_Studio/START_HERE.txt) for details. **[Launch the live interactive dashboard](https://aouram.github.io/automotive/)** · Hosted on GitHub Pages and available without Power BI. The hosted edition includes source attribution and a historical analytical snapshot.
 

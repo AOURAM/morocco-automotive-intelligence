@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
 
-annotation PBI_QueryOrder = ["dim_year","dim_partner","dim_hs_product","dim_flow","dim_source","dim_report_product_group","dim_sector_series","dim_project","fact_morocco_caf_import","fact_comtrade_bilateral","fact_comtrade_world","fact_report_partner_trade","fact_sector_export","fact_vehicle_production","fact_industrial_milestone","audit_report_partition_total","scenario_reallocation"]
+annotation PBI_QueryOrder = ["DataFolder","dim_year","dim_partner","dim_hs_product","dim_flow","dim_source","dim_report_product_group","dim_sector_series","dim_project","fact_morocco_caf_import","fact_comtrade_bilateral","fact_comtrade_world","fact_report_partner_trade","fact_sector_export","fact_vehicle_production","fact_industrial_milestone","audit_report_partition_total","scenario_reallocation"]
 
 ref table dim_year
 ref table dim_partner

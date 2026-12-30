@@ -54,7 +54,7 @@ table dim_hs_product
 		mode: import
 		source =
 				let
-					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_hs_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Raw = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_hs_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
 					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 					Typed = Table.TransformColumnTypes(Nulls, {{"product_key", type text}, {"classification", type text}, {"hs_code", type text}, {"hs_level", Int64.Type}, {"product_name", type text}, {"hs4_code", type text}, {"scope_note", type text}, {"parent_product_key", type text}}, "en-US")

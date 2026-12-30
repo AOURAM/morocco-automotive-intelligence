@@ -23,7 +23,7 @@ table dim_report_product_group
 		mode: import
 		source =
 				let
-					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_report_product_group.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Raw = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_report_product_group.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
 					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 					Typed = Table.TransformColumnTypes(Nulls, {{"report_group_key", type text}, {"group_name", type text}, {"scope_note", type text}}, "en-US")

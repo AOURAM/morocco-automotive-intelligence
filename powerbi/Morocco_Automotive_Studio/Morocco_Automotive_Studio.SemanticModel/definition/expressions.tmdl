@@ -1,0 +1,4 @@
+expression DataFolder = "C:\AutoStudio\Refresh_data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8e2f51f6-9c0d-4f9e-b3de-a3c9e73ec0a8
+
+	annotation PBI_ResultType = Text

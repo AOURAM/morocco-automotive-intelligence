@@ -36,7 +36,7 @@ table dim_partner
 		mode: import
 		source =
 				let
-					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_partner.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Raw = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_partner.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
 					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 					Typed = Table.TransformColumnTypes(Nulls, {{"partner_key", type text}, {"partner_name", type text}, {"un_partner_code", Int64.Type}, {"iso3", type text}, {"partner_type", type text}}, "en-US")

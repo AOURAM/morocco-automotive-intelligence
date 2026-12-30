@@ -124,7 +124,7 @@ table fact_comtrade_world
 		mode: import
 		source =
 				let
-					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\fact_comtrade_world.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Raw = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_comtrade_world.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
 					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 					Typed = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"product_key", type text}, {"flow_key", type text}, {"source_key", type text}, {"source_row", Int64.Type}, {"trade_value_usd_milli", Int64.Type}, {"net_weight_kg_milli", Int64.Type}, {"net_weight_estimated", Int64.Type}, {"quantity_milli", Int64.Type}, {"quantity_unit_code", Int64.Type}, {"quantity_estimated", Int64.Type}, {"is_reported", Int64.Type}, {"is_aggregate", Int64.Type}}, "en-US")

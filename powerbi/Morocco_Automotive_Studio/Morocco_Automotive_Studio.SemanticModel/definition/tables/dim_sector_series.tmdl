@@ -23,7 +23,7 @@ table dim_sector_series
 		mode: import
 		source =
 				let
-					Raw = Csv.Document(File.Contents("C:\Users\maroua\Desktop\morocco-automotive-intelligence\data\gold\dim_sector_series.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Raw = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_sector_series.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
 					Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 					Typed = Table.TransformColumnTypes(Nulls, {{"sector_key", type text}, {"sector_name", type text}, {"series_role", type text}}, "en-US")
