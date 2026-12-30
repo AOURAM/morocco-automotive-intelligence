@@ -1,8 +1,8 @@
 # Morocco Automotive & EV Supply Chain Intelligence
 
-**Maroua El Messari** · Data Analytics · Business Intelligence · Data Engineering
+ Data Analytics · Business Intelligence · Data Engineering
 
-An end-to-end analytics portfolio project that explores Morocco's automotive export performance, import dependencies, EV-related trade and sourcing alternatives using historical customs statistics and published industry evidence.
+An end-to-end analytics project that explores Morocco's automotive export performance, import dependencies, EV-related trade and sourcing alternatives using historical customs statistics and published industry evidence.
 
 ## Business questions
 
