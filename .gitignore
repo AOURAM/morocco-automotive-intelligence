@@ -10,6 +10,7 @@ database/*.db-*
 *.pbix
 *.pbit
 *.pbip
+!powerbi/Morocco_Automotive_Studio/Morocco_Automotive_Studio.pbip
 *.zip
 .env
 .DS_Store
