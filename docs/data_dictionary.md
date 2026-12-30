@@ -20,7 +20,7 @@ Precision: source records have up to three decimal places. Money, kilograms and 
 - `map_partner_source`: audited source-label concordance, not a relationship in Power BI.
 - `dim_hs_product.product_key`: classification-specific string. ODC_HS10 and UN H6 remain separate; hs4_code supports source-specific grouping, not a cross-source equivalence. H6:870380 is a child of H6:8703. Measure guard: one explicit H6 product key selected.
 - `dim_flow.flow_key`: M/X for UN and report, M_CAF for Office detailed imports; no harmonization across sources without methodology reconciliation.
-- `dim_source.source_key`: publishers, files, URLs, coverage, scope, units, notes and private publication status. Project events have exact source URL and separate capacity source URL.
+- `dim_source.source_key`: publishers, files, URLs, coverage, scope, units, notes and source publication status. Project events have exact source URL and separate capacity source URL.
 - `dim_report_product_group`, `dim_sector_series`, `dim_project`: separate definitions; sector totals and subsectors cannot be added together, capacity cannot be summed across different units or phases.
 
 ## Audit
@@ -30,3 +30,6 @@ Precision: source records have up to three decimal places. Money, kilograms and 
 - HHI bounds: identified-area shares squared form a lower bound (exclude residual/unmapped); treat residual buckets as one area to get a conservative upper bound. Top-three bucket share uses exactly the top three buckets by value (deterministic ties); it is not necessarily top-three named countries when residual groups are present.
 - 2025 detailed international observations unavailable; 2020 OICA absent. Office query for monthly 2022–2025 returned results but export failed, so no monthly data. Missing years must remain blank.
 - Do not use trade origin as evidence of company ownership, procurement contracts or domestic availability. Sourcing simulator may show hypothetical value reallocation, not cost savings, feasibility or actual supplier capacity.
+
+
+The published refresh snapshot uses the provider-specific review statuses documented in [Data publication and attribution review](data_publication_review.md). The source archive's original status flags are retained as provenance.

@@ -131,6 +131,6 @@ See the [data dictionary](docs/data_dictionary.md) for source scope, units, meth
 
 ## Data reuse
 
-The project is a portfolio demonstration. Third-party source materials and underlying data retain their respective publisher terms. The historical snapshot and refresh extracts are marked as pending publication review. Do not assume the repository grants redistribution rights to those datasets. Confirm the applicable terms and attribution obligations before republishing them.
+The free educational and portfolio use of the selected statistical observations has been reviewed against the source providers’ published conditions. See the [data publication and attribution review](docs/data_publication_review.md) for the public-file inventory, coverage, permitted scope and remaining limitations. Third-party data retains its applicable source terms; this repository does not grant a blanket redistribution license. The source archive and publisher PDFs are excluded. The detailed Office des Changes extract has conditional reuse and attribution requirements; obtain publisher clarification before repackaging it as a data product.
 
 **Author:** [Maroua El Messari](https://www.linkedin.com/in/maroua-el-messari-5866ab384/) · [GitHub](https://github.com/AOURAM)
