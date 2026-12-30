@@ -68,7 +68,7 @@ The interface uses a private, uncertified custom visual included in the project.
 
 For the current setup, Power Query still references paths from the original development machine. If refreshing elsewhere, update the CSV source paths to your authorized local copies. An embedded historical snapshot supports offline visualization when the model feed is incomplete.
 
-See [the dashboard setup notes](powerbi/Morocco_Automotive_Studio/START_HERE.txt) for details. The standalone browser dashboard is maintained separately; no hosted demo is linked from this repository yet.
+See [the dashboard setup notes](powerbi/Morocco_Automotive_Studio/START_HERE.txt) for details. **[Launch the live interactive dashboard](https://aouram.github.io/automotive/)** · Hosted on GitHub Pages and available without Power BI. The hosted edition includes source attribution and a historical analytical snapshot.
 
 ## Repository structure
 
